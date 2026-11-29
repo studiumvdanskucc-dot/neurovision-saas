@@ -680,3 +680,11 @@ h1 em, h2 em, h3 em { font-style: normal; }
 .study-goal li::marker, .study-details li::marker { color: var(--s); }
 .reference-group .reference-list li { padding: 16px 0; }
 .reference-group .reference-list a { min-height: 32px; }
+
+/* Team: LinkedIn link and multi-paragraph bios */
+.team-copy .team-role { margin-bottom: 10px; }
+.team-linkedin { display: inline-flex; align-items: center; gap: 7px; min-height: 32px; margin-bottom: 12px; color: var(--blue); font-size: 14px; font-weight: 600; text-decoration: none; }
+.team-linkedin:hover { text-decoration: underline; text-underline-offset: 3px; }
+.team-linkedin:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 4px; }
+.team-bio p { margin: 0; }
+.team-bio p + p { margin-top: 12px; }
