@@ -38,16 +38,14 @@ jobs:
         run: npm run build:github
         env:
           GITHUB_PAGES: "true"
-          # GitHub serves this repository at
-          # https://studiumvdanskucc-dot.github.io/neurovision-saas/.
-          # Every generated stylesheet, script, image and internal link must
-          # therefore include the repository path.
-          NEXT_PUBLIC_BASE_PATH: "/neurovision-saas"
+          # GitHub supplies "/neurovision-saas" for the project URL
+          # and an empty path for neurovision-ai.com.
+          NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
 
       - name: Validate GitHub Pages paths
         run: npm run validate:github
         env:
-          NEXT_PUBLIC_BASE_PATH: "/neurovision-saas"
+          NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
