@@ -3,18 +3,16 @@
 // A/B and shelf views. The attention heatmap is a NeuroVision output; other
 // values and answers are illustrative, and each figure says so in its caption.
 import { sitePath } from "./site-path";
-import { creativeExamples, creativeHeatmaps, type CreativeAsset } from "./creative-examples";
+import { adidasAttention, creativeExamples, type CreativeAsset } from "./creative-examples";
 import { CreativeVisual } from "./creative-visual";
 import { CartIcon, SearchIcon } from "./brand-icons";
 
 type Frame = "feature-media" | "layer-media";
 const adidas = creativeExamples[0];
 
-const adidasHeatmaps = creativeHeatmaps.adidas!;
-
 export function AttentionArt({ frame = "feature-media" }: { frame?: Frame }) {
   return <figure className={`${frame} art-attention`}>
-    <CreativeVisual asset={adidasHeatmaps.original} />
+    <CreativeVisual asset={adidasAttention} />
     <figcaption>NeuroVision attention heatmap · supplied Adidas example</figcaption>
   </figure>;
 }

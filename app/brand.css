@@ -101,7 +101,6 @@ h1 em, h2 em, h3 em { font-style: normal; }
 .heat-visual { display: grid; grid-template-columns: 176px minmax(0, 1fr); align-items: center; gap: 20px; }
 .heat-shot { position: relative; overflow: hidden; aspect-ratio: 424 / 600; border-radius: 12px; }
 .heat-shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.heat-shot i { position: absolute; inset: 0; background: radial-gradient(ellipse 34% 24% at 56% 37%, #ff2400b5, #ffdc0090 40%, #58ed7855 66%, transparent 82%), radial-gradient(ellipse 30% 9% at 50% 70%, #ffd000a0, #58ed7850 60%, transparent 85%), linear-gradient(#123caa30, #123caa30); }
 .heat-aois { display: grid; gap: 11px; }
 .heat-aois > span { display: grid; grid-template-columns: 70px minmax(0, 1fr) 46px; align-items: center; gap: 10px; font-size: 13px; }
 .heat-aois b { font-weight: 500; }

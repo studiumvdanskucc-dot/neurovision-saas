@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { Footer, Header } from "./site-shell";
-import { creativeExamples, creativeHeatmaps } from "./creative-examples";
+import { adidasAttention, creativeExamples } from "./creative-examples";
 import { AudienceDemo } from "./audience-demo";
 import { CreativeVisual } from "./creative-visual";
 import { CoinsIcon, EyesIcon, GlassesIcon, ShieldIcon, ChecklistIcon, KeyIcon, SurveyIcon } from "./brand-icons";
@@ -17,7 +17,6 @@ import { sitePath } from "./site-path";
 const price = (tokens: number) => euros(tokens * TOKEN_PRICE_CENTS);
 
 const example = creativeExamples[0];
-const exampleHeatmaps = creativeHeatmaps.adidas!;
 const audienceSurvey = {
   question: "What is this ad about?",
   answers: [["Becoming a better self", 46], ["A running brand", 34], ["Hard to read the headline", 20]],
@@ -25,7 +24,7 @@ const audienceSurvey = {
 } as const;
 const demo = {
   original: { label: "Original", title: "Start with an idea.", asset: example.original, note: "Start with the original ad and the message you want people to remember." },
-  attention: { label: "Attention", title: "What catches the eye?", asset: exampleHeatmaps.original, note: "NeuroVision’s attention heatmap shows what stands out and the share of attention each area receives. Here, most attention gathers on the runner in the centre." },
+  attention: { label: "Attention", title: "What catches the eye?", asset: adidasAttention, note: "NeuroVision’s attention heatmap shows what stands out. Here, attention gathers on the runner, while most of the spaced-out headline draws little of it." },
   audience: { label: "Audience", title: "How do people read it?", asset: example.original, note: "Ask AI-simulated audience profiles what the ad says and whether anything feels off, then see how their answers split." },
   optimise: { label: "Recreated", title: "Give it a new direction.", asset: example.recreated, note: "Compare the grouped headline beside the runner. Re-test to find out whether the change helps." },
 } as const;
@@ -93,7 +92,7 @@ export default function Home() {
                 <h3>See where people look first.</h3>
                 <p>Our attention model builds on state-of-the-art published research, combining established attention models with our specific research data. It predicts which parts of a design catch the eye in the first seconds: the product, the headline, the logo or the call to action.</p>
                 <div className="bento-visual heat-visual" aria-hidden="true">
-                  <span className="heat-shot"><img src={sitePath(creativeExamples[0].original.src)} alt="" width={creativeExamples[0].original.width} height={creativeExamples[0].original.height} loading="lazy" /><i /></span>
+                  <span className="heat-shot"><img src={sitePath(adidasAttention.src)} alt="" width={adidasAttention.width} height={adidasAttention.height} loading="lazy" /></span>
                   <span className="heat-aois">
                     <span><b>Runner</b><i style={{ width: "86%" }} /><small>25.4%</small></span>
                     <span><b>Headline</b><i style={{ width: "48%" }} /><small>11.2%</small></span>
