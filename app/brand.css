@@ -722,3 +722,14 @@ h1 em, h2 em, h3 em { font-style: normal; }
 .about-intro .story-body { margin-top: 0; }
 .about-intro .story-body > p:first-child { margin-top: 0; }
 .about-intro .about-intro-close { color: var(--ink); font-weight: 600; }
+
+/* Legal pages (Terms of Use, Privacy Policy) */
+.legal-meta { display: flex; flex-wrap: wrap; gap: 6px 0; margin: 24px 0 44px; color: var(--muted); font-size: 14px; }
+.legal-meta span + span::before { content: ""; display: inline-block; width: 1px; height: 12px; margin: 0 12px; background: var(--line); vertical-align: -1px; }
+.legal-intro p { color: var(--ink) !important; font-size: 17px; line-height: 1.65; }
+.legal-content section { margin-top: 40px; scroll-margin-top: 110px; }
+.legal-content h2 { display: flex; gap: 12px; align-items: baseline; }
+.legal-number { flex: none; min-width: 1.6em; color: var(--blue); font-variant-numeric: tabular-nums; }
+.legal-content p { line-height: 1.7; }
+.legal-content p strong { color: var(--ink); font-weight: 650; }
+.legal-content a { color: var(--blue); text-underline-offset: 3px; }
