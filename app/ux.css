@@ -7,7 +7,6 @@
 .creative-stage { --creative-height: 500px; height: var(--creative-height); display: flex; align-items: center; justify-content: center; min-width: 0; width: 100%; }
 .creative-canvas { position: relative; width: min(100%,calc(var(--creative-height) * var(--asset-ratio))); aspect-ratio: var(--asset-ratio); overflow: hidden; }
 .creative-canvas img { display: block; width: 100%; height: auto; object-fit: contain; }
-.placeholder-heatmap { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 27% 16% at 39% 27%,#ff2400c2 0%,#ffdc00b3 29%,#58ed7880 55%,transparent 100%),radial-gradient(ellipse 35% 25% at 67% 58%,#ff3400c2 0%,#ffe000aa 27%,#42f27273 58%,transparent 100%),radial-gradient(ellipse 27% 11% at 44% 87%,#ffe12fc9 0%,#52dc8680 47%,transparent 100%),linear-gradient(#123caa32,#123caa32); }
 .reading-details { border-block: 1px solid var(--line); }
 .reading-details > div { padding-bottom: 20px; color: var(--muted); }
 .reading-details p + p { margin-top: 16px; }

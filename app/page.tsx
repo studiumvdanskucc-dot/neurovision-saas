@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { useState } from "react";
 import { Footer, Header } from "./site-shell";
-import { creativeExamples } from "./creative-examples";
+import { creativeExamples, creativeHeatmaps } from "./creative-examples";
+import { AudienceDemo } from "./audience-demo";
 import { CreativeVisual } from "./creative-visual";
 import { CoinsIcon, EyesIcon, GlassesIcon, ShieldIcon, ChecklistIcon, KeyIcon, SurveyIcon } from "./brand-icons";
 import { ToolShowcase } from "./tool-showcase";
@@ -15,12 +16,18 @@ import { sitePath } from "./site-path";
 
 const price = (tokens: number) => euros(tokens * TOKEN_PRICE_CENTS);
 
-const example = creativeExamples[1];
+const example = creativeExamples[0];
+const exampleHeatmaps = creativeHeatmaps.adidas!;
+const audienceSurvey = {
+  question: "What is this ad about?",
+  answers: [["Becoming a better self", 46], ["A running brand", 34], ["Hard to read the headline", 20]],
+  quote: "“I can see the runner, but I have to work to read the headline.”",
+} as const;
 const demo = {
-  original: { label: "Original", title: "Start with an idea.", asset: example.original, heatmap: false, note: "Start with the original ad and the message you want people to remember." },
-  attention: { label: "Attention", title: "What catches the eye?", asset: example.original, heatmap: true, note: "A heatmap helps you compare what stands out. This overlay is a placeholder, not a prediction." },
-  audience: { label: "Audience", title: "How do people read it?", asset: example.original, heatmap: false, note: "Ask AI-simulated audience profiles what the ad says and whether anything feels off. An illustrative answer: “I notice the orange first. I’m less sure which drink the ad is for.”" },
-  optimise: { label: "Recreated", title: "Give it a new direction.", asset: example.recreated, heatmap: false, note: "Compare the new headline and larger logo. Re-test to find out whether the changes help." },
+  original: { label: "Original", title: "Start with an idea.", asset: example.original, note: "Start with the original ad and the message you want people to remember." },
+  attention: { label: "Attention", title: "What catches the eye?", asset: exampleHeatmaps.original, note: "NeuroVision’s attention heatmap shows what stands out and the share of attention each area receives. Here, most attention gathers on the runner in the centre." },
+  audience: { label: "Audience", title: "How do people read it?", asset: example.original, note: "Ask AI-simulated audience profiles what the ad says and whether anything feels off, then see how their answers split." },
+  optimise: { label: "Recreated", title: "Give it a new direction.", asset: example.recreated, note: "Compare the grouped headline beside the runner. Re-test to find out whether the change helps." },
 } as const;
 
 type DemoKey = keyof typeof demo;
@@ -57,9 +64,9 @@ export default function Home() {
 
             <div className="product-wrap stimulus-product">
               <div className="product">
-                <div className="product-bar"><strong>A small change. A different reading.</strong><span>Fanta · creative example</span></div>
+                <div className="product-bar"><strong>A small change. A different reading.</strong><span>Adidas · creative example</span></div>
                 <div className="analysis">
-                  <div className="demo-visual"><CreativeVisual asset={view.asset} heatmap={view.heatmap} priority /></div>
+                  <div className="demo-visual" key={active}>{active === "audience" ? <AudienceDemo asset={view.asset} survey={audienceSurvey} /> : <CreativeVisual asset={view.asset} priority />}</div>
                   <div className="demo-copy">
                     <div className="tabs" role="group" aria-label="Explore the creative example">
                       {(Object.keys(demo) as DemoKey[]).map(key=><button type="button" aria-pressed={active===key} className={active===key?"on":""} onClick={()=>setActive(key)} key={key}>{demo[key].label}</button>)}
@@ -67,7 +74,7 @@ export default function Home() {
                     <h2>{view.title}</h2>
                     <p className="demo-note" aria-live="polite">{view.note}</p>
                     <Link className="text-link" href="/case-studies">Explore all four examples <span aria-hidden="true">→</span></Link>
-                    <p className="demo-disclosure">Illustrative example. The heatmap and the audience answer are placeholders, not measured results. No brand affiliation.</p>
+                    <p className="demo-disclosure">Supplied creative example. The heatmap is a NeuroVision prediction; the audience answers are illustrative. No brand affiliation.</p>
                   </div>
                 </div>
               </div>
@@ -147,7 +154,7 @@ export default function Home() {
 
         <section className="section pricing" id="pricing">
           <div className="container">
-            <div className="pricing-head"><h2>Top up once. Spend as you work.</h2><p>One token balance for every tool. New accounts start with {FREE_TOKENS} free tokens, worth {euros(FREE_TOKENS * TOKEN_PRICE_CENTS)} of testing. After that, every token costs {euros(TOKEN_PRICE_CENTS)}, excluding VAT. No plans or monthly subscriptions.</p></div><PricingComparison />
+            <div className="pricing-head"><h2>Top up once. Spend as you work.</h2><p>One token balance for every tool. New accounts start with {FREE_TOKENS} free tokens, worth {euros(FREE_TOKENS * TOKEN_PRICE_CENTS)} of testing. After that, every token costs {euros(TOKEN_PRICE_CENTS)}, excluding VAT. No plans or monthly subscriptions.</p></div><PricingComparison details={false} />
           </div>
         </section>
 

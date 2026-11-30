@@ -42,7 +42,8 @@ const rows = [
 
 const example = { images: 10, surveys: 1, responses: 25, optimisations: 0, newDesigns: 0, revisions: 0 };
 
-export function PricingComparison() {
+/** details: show the worked example and the note on how the comparison was compiled (Pricing page). */
+export function PricingComparison({ details = true }: { details?: boolean }) {
   const exampleTokens = planTokens(example);
   return <div className="offer-compare" id="compare">
     <div className="offer-compare-head">
@@ -62,8 +63,8 @@ export function PricingComparison() {
         <dl>{rows.map(row => <div key={row.topic}><dt><DashIcon size={18} />{row.topic}</dt><dd>{row.them}</dd></div>)}</dl>
       </section>
     </div>
-    <p className="offer-compare-example"><b>A worked example.</b> Analysing {example.images} images ({example.images} × {ANALYSIS_TOKENS} tokens) and asking {example.responses} AI audience profiles uses {exampleTokens} tokens: {euros(exampleTokens * TOKEN_PRICE_CENTS)} for the month. On a subscription, the same month costs the full monthly fee.</p>
+    {details && <p className="offer-compare-example"><b>A worked example.</b> Analysing {example.images} images ({example.images} × {ANALYSIS_TOKENS} tokens) and asking {example.responses} AI audience profiles uses {exampleTokens} tokens: {euros(exampleTokens * TOKEN_PRICE_CENTS)} for the month. On a subscription, the same month costs the full monthly fee.</p>}
     <div className="offer-compare-cta"><Link className="btn primary" href="/pricing#calculator">Calculate now <span aria-hidden="true">→</span></Link></div>
-    <p className="fine-print">The “Other attention-testing platforms” card summarises the public websites of three established attention-testing platforms, checked in November 2026. Their offers change, so check before you decide.</p>
+    {details && <p className="fine-print">The “Other attention-testing platforms” card summarises the public websites of three established attention-testing platforms, checked in November 2026. Their offers change, so check before you decide.</p>}
   </div>;
 }

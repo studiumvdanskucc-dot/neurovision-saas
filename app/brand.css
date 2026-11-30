@@ -171,10 +171,6 @@ h1 em, h2 em, h3 em { font-style: normal; }
 .showcase.is-armed .showcase-panel.is-active .feature-copy > :nth-child(3) { animation-delay: .12s; }
 .showcase.is-armed .showcase-panel.is-active .feature-copy > :nth-child(4) { animation-delay: .18s; }
 .showcase.is-armed .showcase-panel.is-active > .feature-media { animation: nv-rise-media .7s cubic-bezier(.2, .7, .2, 1) .08s both; animation-play-state: var(--play); }
-.showcase.is-armed .is-active .placeholder-heatmap { animation: nv-fade-scale .9s ease-out .45s both; animation-play-state: var(--play); }
-.showcase.is-armed .is-active .art-callout { animation: nv-callout .5s cubic-bezier(.2, .8, .3, 1.3) 1s both; animation-play-state: var(--play); }
-.showcase.is-armed .is-active .art-callout:nth-of-type(2) { animation-delay: 1.2s; }
-.showcase.is-armed .is-active .art-callout:nth-of-type(3) { animation-delay: 1.4s; }
 .showcase.is-armed .is-active .survey-poster { animation: nv-fade .7s ease-out .2s both; animation-play-state: var(--play); }
 .showcase.is-armed .is-active .survey-chips span { animation: nv-rise .4s ease-out .35s both; animation-play-state: var(--play); }
 .showcase.is-armed .is-active .survey-chips span:nth-child(2) { animation-delay: .45s; }
@@ -216,11 +212,6 @@ h1 em, h2 em, h3 em { font-style: normal; }
 /* Attention: heatmap with labelled areas */
 .art-attention .creative-stage { --creative-height: 420px; }
 .art-attention .creative-canvas { border-radius: 12px; box-shadow: 0 12px 28px rgba(14, 20, 36, .2); }
-.heatmap-runner { background: radial-gradient(ellipse 15% 13% at 56% 37%, #ff2400c4 0%, #ffdc00b3 32%, #58ed7870 62%, transparent 100%), radial-gradient(ellipse 10% 7% at 84% 62%, #ffd000a8 0%, #58ed7860 58%, transparent 100%), radial-gradient(ellipse 12% 6% at 47% 92%, #ffe12fb0 0%, #52dc8660 52%, transparent 100%), radial-gradient(ellipse 30% 22% at 52% 34%, #3be3a040 0%, transparent 70%), linear-gradient(#123caa36, #123caa36); }
-.art-callout { position: absolute; top: var(--y); left: var(--x); display: flex; flex-direction: column; padding: 5px 10px 6px; border: 1px solid var(--blue); border-radius: 8px; background: #fff; color: var(--ink); font-size: 14px; font-weight: 700; line-height: 1.15; white-space: nowrap; box-shadow: 0 6px 16px rgba(0, 0, 0, .22); transform: translate(calc(-100% - 18px), -50%); }
-.art-callout b { font-size: 11px; font-weight: 500; }
-.art-callout::after { content: ""; position: absolute; top: 50%; right: -18px; width: 13px; border-top: 1px solid #fff; }
-.art-callout::before { content: ""; position: absolute; top: 50%; right: -22px; width: 8px; height: 8px; margin-top: -4px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 2px var(--blue); }
 
 /* Audience survey: questionnaire set-up, poster and answers */
 .art-survey { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "setup poster" "answers poster" "caption caption"; align-items: start; gap: 18px 22px; }
@@ -688,3 +679,47 @@ h1 em, h2 em, h3 em { font-style: normal; }
 .team-linkedin:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 4px; }
 .team-bio p { margin: 0; }
 .team-bio p + p { margin-top: 12px; }
+
+/* Home showcase: Audience view (design beside an AI audience survey) */
+.aud-demo { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1fr); align-items: center; gap: 18px; height: 100%; }
+.aud-poster .creative-stage { --creative-height: 290px; }
+.aud-poster .creative-canvas { box-shadow: 0 10px 24px rgba(14, 20, 36, .16); }
+.aud-panel { display: grid; gap: 12px; padding: 16px; border: 1px solid #fff; border-radius: 16px; background: rgba(255, 255, 255, .86); box-shadow: 0 10px 28px rgba(31, 42, 90, .1); font-size: 13px; }
+.aud-who { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; color: var(--muted); font-size: 12px; font-weight: 600; }
+.aud-people { display: flex; }
+.aud-people .aud-person + .aud-person { margin-left: -7px; }
+.aud-person { display: grid; flex: none; place-items: center; width: 26px; height: 26px; border: 2px solid #fff; border-radius: 50%; background: var(--c); }
+.aud-person svg { width: 17px; height: 17px; fill: #fff; stroke: none; }
+.aud-question { margin: 0; color: var(--ink); font-size: 15px; font-weight: 650; line-height: 1.3; }
+.aud-bars { display: grid; gap: 9px; margin: 0; padding: 0; list-style: none; }
+.aud-bars li { display: grid; grid-template-columns: 1fr auto; gap: 4px 8px; color: var(--ink); font-size: 12.5px; line-height: 1.3; }
+.aud-bars b { font-weight: 650; font-variant-numeric: tabular-nums; }
+.aud-bars i { position: relative; grid-column: 1 / -1; height: 6px; overflow: hidden; border-radius: 99px; background: #e4e8f3; }
+.aud-bars i::after { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--w); border-radius: inherit; background: var(--blue); transform-origin: left; }
+.aud-bars li:nth-child(2) i::after { background: var(--pink, #ed2f91); }
+.aud-bars li:nth-child(3) i::after { background: var(--orange, #ff712e); }
+.aud-quote { display: flex; align-items: flex-start; gap: 8px; margin: 2px 0 0; padding: 10px 12px; border-radius: 4px 14px 14px 14px; background: #f1f3fa; color: var(--ink); font-size: 12.5px; line-height: 1.45; }
+.aud-quote .aud-person { width: 22px; height: 22px; border-width: 0; }
+.aud-quote .aud-person svg { width: 14px; height: 14px; }
+.aud-flag { margin: 0; color: var(--muted); font-size: 11px; }
+@media (prefers-reduced-motion: no-preference) {
+  .aud-bars i::after { animation: aud-grow .8s cubic-bezier(.2, .8, .2, 1) calc(.15s + var(--i) * .12s) both; }
+  .aud-panel { animation: aud-rise .45s ease-out both; }
+  .aud-quote { animation: aud-rise .45s ease-out .55s both; }
+}
+@keyframes aud-grow { from { transform: scaleX(0); } }
+@keyframes aud-rise { from { opacity: 0; transform: translateY(8px); } }
+@media (max-width: 620px) {
+  .aud-demo { grid-template-columns: minmax(0, .7fr) minmax(0, 1fr); gap: 12px; }
+  .aud-poster .creative-stage { --creative-height: 230px; }
+  .aud-panel { gap: 9px; padding: 12px; }
+  .aud-question { font-size: 13.5px; }
+  .aud-bars li { font-size: 11.5px; }
+  .aud-quote { padding: 8px 10px; font-size: 11.5px; }
+  .aud-quote .aud-person { display: none; }
+}
+
+/* About intro, below the hero */
+.about-intro .story-body { margin-top: 0; }
+.about-intro .story-body > p:first-child { margin-top: 0; }
+.about-intro .about-intro-close { color: var(--ink); font-weight: 600; }

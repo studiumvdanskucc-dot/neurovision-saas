@@ -1,28 +1,21 @@
 // Illustrations for the tool cards, following the new design: one campaign
 // (the supplied Adidas example) carried through attention, audience, studio,
-// A/B and shelf views. Every value and answer shown here is illustrative, and
-// each figure says so in its caption.
-import type { CSSProperties } from "react";
+// A/B and shelf views. The attention heatmap is a NeuroVision output; other
+// values and answers are illustrative, and each figure says so in its caption.
 import { sitePath } from "./site-path";
-import { creativeExamples, type CreativeAsset } from "./creative-examples";
+import { creativeExamples, creativeHeatmaps, type CreativeAsset } from "./creative-examples";
 import { CreativeVisual } from "./creative-visual";
 import { CartIcon, SearchIcon } from "./brand-icons";
 
 type Frame = "feature-media" | "layer-media";
 const adidas = creativeExamples[0];
 
-const callouts = [
-  { label: "Model", value: "25.4%", x: 56, y: 38 },
-  { label: "Shoes", value: "3.3%", x: 84, y: 62 },
-  { label: "Logo", value: "2.7%", x: 47, y: 92 },
-];
+const adidasHeatmaps = creativeHeatmaps.adidas!;
 
 export function AttentionArt({ frame = "feature-media" }: { frame?: Frame }) {
   return <figure className={`${frame} art-attention`}>
-    <CreativeVisual asset={adidas.original} heatmap heatmapClass="heatmap-runner">
-      {callouts.map(item => <span className="art-callout" key={item.label} style={{ "--x": `${item.x}%`, "--y": `${item.y}%` } as CSSProperties}><b>{item.label}</b>{item.value}</span>)}
-    </CreativeVisual>
-    <figcaption>Illustrative heatmap and values, not a model prediction</figcaption>
+    <CreativeVisual asset={adidasHeatmaps.original} />
+    <figcaption>NeuroVision attention heatmap · supplied Adidas example</figcaption>
   </figure>;
 }
 

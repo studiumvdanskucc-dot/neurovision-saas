@@ -3,7 +3,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { CreativeVisual } from "./creative-visual";
-import { creativeExamples, type CreativeExampleId } from "./creative-examples";
+import { creativeExamples, creativeHeatmaps, type CreativeExampleId } from "./creative-examples";
 
 const steps = [
   { name: "Upload a design", title: "Start with the design you want to test.", copy: "Upload an ad, website screenshot or packaging image. Add your audience and the message you want them to remember.", output: "Your input", result: "One image, a target audience and a clear goal." },
@@ -20,7 +20,7 @@ const briefs: Record<CreativeExampleId, { goal: string; response: string; edit: 
 };
 
 export function ProductWalkthrough() {
-  const [active, setActive] = useState<CreativeExampleId>("fanta");
+  const [active, setActive] = useState<CreativeExampleId>("adidas");
   const [step, setStep] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
@@ -62,10 +62,10 @@ export function ProductWalkthrough() {
     </div>
     <div className="walk-content" role="tabpanel" id={`${id}-panel`} aria-labelledby={`${id}-tab-${step}`} tabIndex={0}>
       <div className={`walk-visual walk-visual-${step}`}>
-        <div className="walk-image-label"><span>{step === 3 ? "Original → recreated" : step === 1 ? "Attention heatmap example" : "Example input"}</span><span>{example.name}</span></div>
+        <div className="walk-image-label"><span>{step === 3 ? "Original → recreated" : step === 1 && creativeHeatmaps[active] ? "NeuroVision attention heatmap" : "Example input"}</span><span>{example.name}</span></div>
         <div className="walk-scene" key={`${active}-${step}`}>
-          {step === 3 ? <div className="walk-pair"><figure><CreativeVisual asset={example.original} priority /><figcaption>Original</figcaption></figure><figure><CreativeVisual asset={example.recreated} priority /><figcaption>Recreated</figcaption></figure></div> : <CreativeVisual asset={example.original} heatmap={step === 1} priority />}
-          {step === 1 && <div className="walk-scan" aria-hidden="true" />}
+          {step === 3 ? <div className="walk-pair"><figure><CreativeVisual asset={example.original} priority /><figcaption>Original</figcaption></figure><figure><CreativeVisual asset={example.recreated} priority /><figcaption>Recreated</figcaption></figure></div> : <CreativeVisual asset={step === 1 ? creativeHeatmaps[active]?.original ?? example.original : example.original} priority />}
+          {step === 1 && creativeHeatmaps[active] && <div className="walk-scan" aria-hidden="true" />}
         </div>
       </div>
       <div className="walk-explanation" key={`${active}-${step}-copy`}>
@@ -78,7 +78,7 @@ export function ProductWalkthrough() {
       </div>
     </div>
     <div className="walk-progress" data-playing={playing} key={`${active}-${step}-${playing}`} aria-hidden="true" />
-    <p className="walk-disclosure">Illustrative walkthrough using supplied designs. Heatmaps and AI responses are examples, not model predictions or measured improvements. No brand affiliation.</p>
+    <p className="walk-disclosure">Walkthrough using supplied designs. The Adidas heatmap is a NeuroVision attention prediction; AI responses are illustrative, not measured improvements. No brand affiliation.</p>
   </div>;
 }
 
