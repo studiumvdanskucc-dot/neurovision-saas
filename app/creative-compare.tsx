@@ -26,7 +26,7 @@ export function CreativeCompare({ initial = "adidas", gallery = false, compact =
       <div className="creative-pair">
         {([ ["Original", showHeatmap && heatmaps ? heatmaps.original : item.original], ["Recreated", showHeatmap && heatmaps ? heatmaps.recreated : item.recreated] ] as const).map(([label, asset]) => <figure key={`${active}-${label}-${showHeatmap}`}>
           <figcaption><span>{label}</span><a href={sitePath(asset.src)} target="_blank" rel="noreferrer" aria-label={`View full-size ${label.toLowerCase()} ${item.name} creative`}>View full size <span aria-hidden="true">→</span></a></figcaption>
-          <CreativeVisual asset={asset} priority={compact} />
+          <CreativeVisual asset={asset} priority={compact} notice={label === "Original"} />
         </figure>)}
       </div>
       {!compact && heatmaps && <div className="example-controls"><button className="heatmap-toggle" type="button" aria-pressed={heatmap} onClick={() => setHeatmap(value => !value)}><span className="toggle-track" aria-hidden="true"><i /></span>Attention heatmaps</button><p className="fine-print">{heatmap ? "NeuroVision attention heatmaps, with the share of attention on each area." : "Switch on to see NeuroVision’s attention heatmaps for both versions."}</p></div>}

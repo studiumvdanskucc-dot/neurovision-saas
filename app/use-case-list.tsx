@@ -3,6 +3,7 @@
 // NeuroVision-designed Oh Belly cans, all supplied for illustration.
 import type { ComponentType } from "react";
 import { sitePath } from "./site-path";
+import { AdNotice } from "./ad-notice";
 import { creativeExamples } from "./creative-examples";
 import { LayoutIcon, PackageIcon, ShelfIcon, WindowIcon } from "./brand-icons";
 
@@ -13,7 +14,7 @@ function PhoneArt() {
     {phones.map((asset, index) => <span className={`use-case-phone phone-${index + 1}`} key={asset.src}>
       <span className="phone-screen">
         <span className="phone-post-head" aria-hidden="true"><i /><b /><small /></span>
-        <img src={sitePath(asset.src)} alt={asset.alt} width={asset.width} height={asset.height} loading="lazy" />
+        <span className="phone-ad"><img src={sitePath(asset.src)} alt={asset.alt} width={asset.width} height={asset.height} loading="lazy" /><AdNotice /></span>
         <span className="phone-post-foot" aria-hidden="true"><i /><i /><i /><b /><small /></span>
       </span>
     </span>)}

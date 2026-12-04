@@ -3,6 +3,7 @@
 // A/B and shelf views. The attention heatmap is a NeuroVision output; other
 // values and answers are illustrative, and each figure says so in its caption.
 import { sitePath } from "./site-path";
+import { AdNotice } from "./ad-notice";
 import { adidasAttention, creativeExamples, type CreativeAsset } from "./creative-examples";
 import { CreativeVisual } from "./creative-visual";
 import { CartIcon, SearchIcon } from "./brand-icons";
@@ -26,7 +27,7 @@ export function SurveyArt({ frame = "feature-media", asset = adidas.original, an
       <span className="survey-label">Total responders: 100</span>
       <span className="survey-range"><i /></span>
     </div>
-    <img className="survey-poster" src={sitePath(asset.src)} alt={asset.alt} width={asset.width} height={asset.height} loading="lazy" />
+    <span className="survey-poster-host"><img className="survey-poster" src={sitePath(asset.src)} alt={asset.alt} width={asset.width} height={asset.height} loading="lazy" /><AdNotice /></span>
     <div className="survey-answers">
       <span className="survey-label">Some of the responses</span>
       {answers.map(answer => <p key={answer}>{answer}</p>)}
@@ -39,7 +40,7 @@ export function StudioArt({ frame = "feature-media", example = adidas }: { frame
   return <figure className={`${frame} art-studio`}>
     <div className="studio-stack">
       <div className="studio-before"><span>Original</span><img src={sitePath(example.original.src)} alt={example.original.alt} width={example.original.width} height={example.original.height} loading="lazy" /></div>
-      <div className="studio-after"><span>Recreated</span><img src={sitePath(example.recreated.src)} alt={example.recreated.alt} width={example.recreated.width} height={example.recreated.height} loading="lazy" /></div>
+      <div className="studio-after"><span>Recreated</span><img src={sitePath(example.recreated.src)} alt={example.recreated.alt} width={example.recreated.width} height={example.recreated.height} loading="lazy" /><AdNotice /></div>
     </div>
     <figcaption>Illustrative redesign · re-test before choosing</figcaption>
   </figure>;
@@ -64,6 +65,7 @@ export function AbTestArt({ frame = "feature-media" }: { frame?: Frame }) {
       {versions.map(version => <div className={version.winner ? "ab-version is-winner" : "ab-version"} key={version.tag}>
         <div className="ab-shot">
           <img src={sitePath(version.asset.src)} alt={`Design ${version.tag}: ${version.asset.alt}`} width={version.asset.width} height={version.asset.height} loading="lazy" />
+          {version.tag === "A" && <AdNotice />}
           <span className="ab-letter">{version.winner && <svg viewBox="0 0 20 10" aria-hidden="true"><path d="M1 9 2.5 1.5l4 4L10 1l3.5 4.5 4-4L19 9Z" /></svg>}{version.tag}</span>
         </div>
         <span className="ab-score"><b>Performance</b><strong>{version.performance}</strong><i style={{ width: `${version.performance}%` }} /></span>

@@ -733,3 +733,24 @@ h1 em, h2 em, h3 em { font-style: normal; }
 .legal-content p { line-height: 1.7; }
 .legal-content p strong { color: var(--ink); font-weight: 650; }
 .legal-content a { color: var(--blue); text-underline-offset: 3px; }
+
+/* Independent-analysis "i" on third-party ad examples */
+.ad-notice { position: absolute; z-index: 4; top: 8px; right: 8px; display: grid; place-items: center; width: 22px; height: 22px; padding: 0; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .74); color: #1b2340; box-shadow: 0 1px 4px rgba(14, 20, 36, .18); opacity: .78; cursor: help; transition: opacity .2s, background-color .2s; -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+.ad-notice::before { content: ""; position: absolute; inset: -7px; border-radius: 50%; }
+.ad-notice svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; }
+.ad-notice .ad-notice-dot { fill: currentColor; stroke-width: 1.2; }
+.ad-notice:hover, .ad-notice[aria-expanded="true"] { opacity: 1; background: #fff; }
+.ad-notice:focus-visible { opacity: 1; outline: 2px solid var(--blue); outline-offset: 2px; }
+.ad-notice-tip { position: fixed; z-index: 1000; width: min(330px, calc(100vw - 24px)); padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; background: #fff; box-shadow: 0 16px 40px rgba(14, 20, 36, .18); color: var(--muted); font-size: 13px; line-height: 1.5; text-align: left; }
+.ad-notice-tip strong { display: block; color: var(--ink); font-size: 13.5px; font-weight: 650; }
+.ad-notice-tip p { margin: 8px 0 0; }
+@media (prefers-reduced-motion: no-preference) { .ad-notice-tip { animation: ad-notice-in .16s ease-out; } }
+@keyframes ad-notice-in { from { opacity: 0; transform: translateY(-3px); } }
+/* hosts that need a positioning context */
+.survey-poster-host { position: relative; display: block; grid-area: poster; min-width: 0; }
+.survey-poster-host .survey-poster { grid-area: auto; }
+.phone-ad { position: relative; display: block; flex: none; }
+/* smaller icon on small pictures */
+.phone-ad .ad-notice, .ab-shot .ad-notice, .studio-after .ad-notice { top: 6px; right: 6px; width: 18px; height: 18px; }
+.phone-ad .ad-notice svg, .ab-shot .ad-notice svg, .studio-after .ad-notice svg { width: 13px; height: 13px; }
+@media (max-width: 620px) { .survey-poster-host { max-width: 280px; justify-self: center; width: 100%; } }

@@ -5,6 +5,7 @@ import { useState } from "react";
 import { Footer, Header } from "./site-shell";
 import { adidasAttention, creativeExamples } from "./creative-examples";
 import { AudienceDemo } from "./audience-demo";
+import { AdNotice } from "./ad-notice";
 import { CreativeVisual } from "./creative-visual";
 import { CoinsIcon, EyesIcon, GlassesIcon, ShieldIcon, ChecklistIcon, KeyIcon, SurveyIcon } from "./brand-icons";
 import { ToolShowcase } from "./tool-showcase";
@@ -91,9 +92,9 @@ export default function Home() {
                 <span className="bento-icon"><EyesIcon size={22} /></span>
                 <h3>See where people look first.</h3>
                 <p>Our attention model builds on state-of-the-art published research, combining established attention models with our specific research data. It predicts which parts of a design catch the eye in the first seconds: the product, the headline, the logo or the call to action.</p>
-                <div className="bento-visual heat-visual" aria-hidden="true">
-                  <span className="heat-shot"><img src={sitePath(adidasAttention.src)} alt="" width={adidasAttention.width} height={adidasAttention.height} loading="lazy" /></span>
-                  <span className="heat-aois">
+                <div className="bento-visual heat-visual">
+                  <span className="heat-shot"><img src={sitePath(adidasAttention.src)} alt="" width={adidasAttention.width} height={adidasAttention.height} loading="lazy" /><AdNotice /></span>
+                  <span className="heat-aois" aria-hidden="true">
                     <span><b>Runner</b><i style={{ width: "86%" }} /><small>25.4%</small></span>
                     <span><b>Headline</b><i style={{ width: "48%" }} /><small>11.2%</small></span>
                     <span><b>Shoes</b><i style={{ width: "16%" }} /><small>3.3%</small></span>
