@@ -6,6 +6,7 @@ import { Footer, Header } from "./site-shell";
 import { adidasAttention, creativeExamples } from "./creative-examples";
 import { AudienceDemo } from "./audience-demo";
 import { AdNotice } from "./ad-notice";
+import { RotatingHeadline } from "./rotating-headline";
 import { CreativeVisual } from "./creative-visual";
 import { CoinsIcon, EyesIcon, GlassesIcon, ShieldIcon, ChecklistIcon, KeyIcon, SurveyIcon } from "./brand-icons";
 import { ToolShowcase } from "./tool-showcase";
@@ -53,7 +54,7 @@ export default function Home() {
         <section className="hero" id="top">
           <div className="container hero-grid">
             <div className="hero-copy">
-              <h1>Know how your creative<br className="desktop-break" /> lands <em>before launch.</em></h1>
+              <RotatingHeadline />
               <p className="hero-lead">NeuroVision brings neuroscience and AI together to predict what people notice and how they read your creative. See where they look, hear what they understand, and decide with confidence before you commit to a design.</p>
               <div className="actions">
                 <a className="btn primary" href="https://app.neurovision-ai.com/register">Try NeuroVision free <span aria-hidden="true">→</span></a>

@@ -754,3 +754,25 @@ h1 em, h2 em, h3 em { font-style: normal; }
 .phone-ad .ad-notice, .ab-shot .ad-notice, .studio-after .ad-notice { top: 6px; right: 6px; width: 18px; height: 18px; }
 .phone-ad .ad-notice svg, .ab-shot .ad-notice svg, .studio-after .ad-notice svg { width: 13px; height: 13px; }
 @media (max-width: 620px) { .survey-poster-host { max-width: 280px; justify-self: center; width: 100%; } }
+
+/* ---- Homepage headline: one H1, the second line on the signature gradient ----
+   Both lines inherit the same .hero h1 typography; nothing here changes the font.
+   The gradient box takes the measured width of the current phrase and animates it. */
+.rotating-headline .rh-line { display: block; }
+.rotating-headline .rh-line-highlight { position: relative; margin-top: .08em; }
+.rh-pill { position: relative; display: inline-block; box-sizing: border-box; padding: 0 .18em .06em; overflow: hidden; border-radius: .2em; color: #fff; text-align: center; white-space: nowrap; vertical-align: top; background-color: #df4f78; background-image: var(--grain-noise), var(--grain-gradient); background-size: 240px 240px, cover; background-position: 0 0, center; background-blend-mode: overlay, normal; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .5), 0 14px 34px rgba(40, 10, 50, .28); transition: width .5s cubic-bezier(.3, .7, .2, 1); }
+.rh-phrase { display: inline-block; }
+.rh-phrase.is-leaving { position: absolute; top: 0; left: 50%; transform: translateX(-50%); animation: rh-out .5s ease-in forwards; }
+.rh-phrase.is-entering { animation: rh-in .5s cubic-bezier(.2, .7, .2, 1) both; }
+@keyframes rh-out { to { opacity: 0; transform: translate(-50%, -55%); } }
+@keyframes rh-in { from { opacity: 0; transform: translateY(55%); } }
+.rh-measure { position: absolute; top: 0; left: 0; display: flex; flex-direction: column; align-items: flex-start; width: 0; height: 0; overflow: hidden; visibility: hidden; pointer-events: none; white-space: nowrap; }
+.rh-measure .rh-pill { transition: none; box-shadow: none; }
+@media (prefers-reduced-motion: reduce) { .rh-pill { transition: none; } }
+/* Narrow screens: cap the whole H1 (both lines together) so the longest phrase
+   (about 9.6em, plus a safety margin for other system fonts: 10.2em) fits on one line. */
+@media (max-width: 800px) { .hero h1.rotating-headline { font-size: min(64px, calc((100vw - 68px) / 10.2)); } }
+@media (max-width: 620px) { .hero h1.rotating-headline { font-size: min(clamp(39px, 9.5vw, 52px), calc((100vw - 56px) / 10.2)); } }
+@media (max-width: 380px) { .hero h1.rotating-headline { font-size: min(38px, calc((100vw - 48px) / 10.2)); } }
+/* Text for screen readers only */
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
