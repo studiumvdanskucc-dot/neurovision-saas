@@ -759,8 +759,8 @@ h1 em, h2 em, h3 em { font-style: normal; }
    Both lines inherit the same .hero h1 typography; nothing here changes the font.
    The gradient box takes the measured width of the current phrase and animates it. */
 .rotating-headline .rh-line { display: block; }
-.rotating-headline .rh-line-highlight { position: relative; margin-top: .08em; }
-.rh-pill { position: relative; display: inline-block; box-sizing: border-box; padding: 0 .18em .06em; overflow: hidden; border-radius: .2em; color: #fff; text-align: center; white-space: nowrap; vertical-align: top; background-color: #df4f78; background-image: var(--grain-noise), var(--grain-gradient); background-size: 240px 240px, cover; background-position: 0 0, center; background-blend-mode: overlay, normal; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .5), 0 14px 34px rgba(40, 10, 50, .28); transition: width .5s cubic-bezier(.3, .7, .2, 1); }
+.rotating-headline .rh-line-highlight { position: relative; margin-top: .1em; }
+.rh-pill { position: relative; display: inline-block; box-sizing: border-box; padding: .04em .26em .1em; overflow: hidden; border-radius: .24em; color: #fff; text-align: center; white-space: nowrap; vertical-align: top; background-color: #df4f78; background-image: var(--grain-noise), var(--grain-gradient); background-size: 240px 240px, cover; background-position: 0 0, center; background-blend-mode: overlay, normal; box-shadow: 0 14px 34px rgba(40, 10, 50, .18); transition: width .5s cubic-bezier(.3, .7, .2, 1); }
 .rh-phrase { display: inline-block; }
 .rh-phrase.is-leaving { position: absolute; top: 0; left: 50%; transform: translateX(-50%); animation: rh-out .5s ease-in forwards; }
 .rh-phrase.is-entering { animation: rh-in .5s cubic-bezier(.2, .7, .2, 1) both; }
@@ -776,3 +776,11 @@ h1 em, h2 em, h3 em { font-style: normal; }
 @media (max-width: 380px) { .hero h1.rotating-headline { font-size: min(38px, calc((100vw - 48px) / 10.2)); } }
 /* Text for screen readers only */
 .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+
+/* ---- Homepage hero on white: the gradient box is the only gradient ----
+   (Inner page tops keep the grain gradient.) */
+.hero { background-color: #fbfaf7; background-image: none; box-shadow: inset 0 0 0 1px rgba(20, 33, 63, .08); }
+.hero h1 { color: var(--ink); }
+.hero-lead { color: var(--ink); opacity: .86; }
+.hero-proof { color: var(--muted); opacity: 1; }
+.hero .text-link { color: var(--ink); }
