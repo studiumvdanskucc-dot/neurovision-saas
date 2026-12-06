@@ -60,7 +60,7 @@ export default function Home() {
                 <a className="btn primary" href="https://app.neurovision-ai.com/register">Try NeuroVision free <span aria-hidden="true">→</span></a>
                 <Link className="text-link" href="/how-it-works">Take a closer look <span aria-hidden="true">→</span></Link>
               </div>
-              <p className="hero-proof">Start with {FREE_TOKENS} free tokens. Deployed in Europe, validated in university research, pay as you go.</p>
+              <p className="hero-proof">{FREE_TOKENS} free tokens to get started (no credit card required) · Powered by proprietary neuroscience research · Hosted in Europe · Pay as you go</p>
             </div>
 
             <div className="product-wrap stimulus-product">
