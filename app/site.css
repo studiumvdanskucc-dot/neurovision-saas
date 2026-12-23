@@ -2,7 +2,8 @@
 
 /* The NeuroVision website, in one stylesheet.
    White pages, ink text, one dark tone, one blue. The grain gradient is kept
-   for page tops, the headline box, our price card and the closing invitation.
+   for page tops, the headline box, the two-second panel, our price card and
+   the closing invitation.
    A section is one heading, a few sentences and something to look at: no small
    labels above headings, no badges, no boxes inside boxes. */
 
@@ -15,7 +16,7 @@
   --tint: #edf2fb;
   --blue: #1261ff;
   --blue-deep: #0a4fe0;
-  /* The darkest tone inside the logo: main buttons, the dark room and the footer. */
+  /* The darkest tone inside the logo: main buttons and the footer. */
   --night: #0a212c;
   --gap: 128px;
 }
@@ -94,7 +95,7 @@ summary::-webkit-details-marker { display: none; }
 .mobile-nav nav a:not(.btn):hover { background: var(--tint); }
 
 /* ---- The grain gradient ---- */
-.page-top, .offer-us, .closing > .container {
+.page-top, .look-grid::after, .offer-us, .closing > .container {
   --scrim: linear-gradient(rgba(24, 10, 46, .23), rgba(24, 10, 46, .23));
   background-color: #df4f78;
   background-image: var(--grain-noise), var(--scrim), var(--grain-gradient);
@@ -195,7 +196,7 @@ summary::-webkit-details-marker { display: none; }
 .rh-measure .rh-pill { transition: none; box-shadow: none; }
 
 /* ---- Home: look at an ad for two seconds ----
-   The picture hangs over the edge of a dark room. */
+   The picture hangs over the edge of a panel in the brand gradient. */
 .look-hero { position: relative; z-index: 1; display: flow-root; padding-top: 140px; background: #fff; overflow-x: clip; }
 .look-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; }
 .look-hero h1 { grid-column: 1 / -1; font-size: min(7.3vw, 106px); }
@@ -231,13 +232,14 @@ summary::-webkit-details-marker { display: none; }
 .is-steady .look-clock, .is-looking .look-clock { top: 46px; left: calc(100% - 46px); transform: translate(-50%, -50%) scale(.5); }
 .is-looking .look-clock-run { animation: look-run 2s linear both; }
 @keyframes look-run { to { stroke-dashoffset: 100; } }
-.look-caption { position: relative; min-height: 3em; margin-top: 18px; color: rgba(255, 255, 255, .8); font-size: 16px; line-height: 1.5; }
+.look-caption { position: relative; min-height: 3em; margin-top: 18px; color: #fff; font-size: 16px; line-height: 1.5; }
 .look-caption button { margin-left: 4px; padding: 4px 2px; border: 0; background: none; color: #fff; font: inherit; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
 
-.look-room { position: relative; grid-column: 1 / 8; grid-row: 3; padding: 92px 48px 104px 0; color: #fff; }
-.look-room::before { content: ""; position: absolute; z-index: -1; inset-block: 0; left: calc((100vw - 100%) / -2 - 100vw); width: 300vw; background: var(--night); }
+/* The panel is a little wider than the window, so it always reaches both edges. */
+.look-grid::after { content: ""; z-index: -1; grid-column: 1 / -1; grid-row: 3; margin-inline: calc((min(1180px, 100vw - 64px) - 100vw) / 2 - 12px); }
+.look-room { grid-column: 1 / 8; grid-row: 3; padding: 92px 48px 104px 0; color: #fff; }
 .look-room h2 { max-width: 11em; }
-.look-room p { max-width: 27em; margin-top: 22px; color: rgba(255, 255, 255, .8); font-size: 19px; line-height: 1.5; }
+.look-room p { max-width: 27em; margin-top: 22px; font-size: 19px; line-height: 1.5; }
 .look-room .text-link { margin-top: 20px; }
 .look-room :focus-visible, .look-caption :focus-visible { outline: 2px solid #fff; }
 
@@ -496,6 +498,7 @@ summary::-webkit-details-marker { display: none; }
   .container { width: calc(100% - 48px); }
   h1 { font-size: 56px; }
   .look-hero { padding-top: 122px; }
+  .look-grid::after { margin-inline: -36px; }
   .look-hero h1 { font-size: min(8.3vw, calc((100vw - 60px) / 10.1)); }
   .look-intro { padding-block: 30px 34px; }
   .look-intro .text-link { display: none; }
@@ -548,15 +551,16 @@ summary::-webkit-details-marker { display: none; }
 
   .look-hero { padding-top: 112px; }
   .look-hero h1 { font-size: min(9.6vw, calc((100vw - 40px) / 9.9)); }
-  .look-grid { display: block; }
+  .look-grid { grid-template-columns: minmax(0, 1fr); }
+  .look-intro, .look-stage, .look-room { grid-column: 1; }
   .look-intro { padding: 22px 0 36px; }
   .look-intro .actions { gap: 8px 18px; }
   .look-intro .text-link { display: inline-flex; }
-  /* On a phone the dark room starts halfway down the picture. */
-  .look-stage { margin: 0; }
-  .look-stage::before { content: ""; position: absolute; z-index: -1; inset: 40vw -100vw 0; background: var(--night); }
+  /* On a phone the panel starts a little way down the picture and runs on behind the text. */
+  .look-grid::after { grid-row: 3 / 5; margin: 40vw -32px 0; }
+  .look-stage { grid-row: 3; margin: 0; }
   .look-caption { min-height: 4.5em; padding-bottom: 6px; }
-  .look-room { padding: 34px 0 64px; }
+  .look-room { grid-row: 4; padding: 34px 0 64px; }
   .ask-statement { gap: 16px; margin-top: 36px; }
   .ask-ad { width: 72px; }
   .ask-crowd { margin-top: 26px; }
