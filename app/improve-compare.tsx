@@ -39,7 +39,7 @@ export function ImproveAndCompare() {
       <div className="container">
         <h2 id="compete-title">Still not sure? Let&nbsp;them compete.</h2>
         <div className="compete-grid">
-          <div id="compare"><AbTestArt /><p><b>A/B Testing</b> puts two versions side by side and names the stronger one for the goal you set.</p></div>
+          <div id="compare"><AbTestArt scores /><p><b>A/B Testing</b> puts two versions side by side and names the stronger one for the goal you set.</p></div>
           <div id="shelf"><ShelfArt /><p><b>Digital Shelf</b> places your product among its competitors, so you see whether it holds its own where people choose.</p></div>
         </div>
       </div>

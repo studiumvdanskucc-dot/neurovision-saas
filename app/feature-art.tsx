@@ -30,10 +30,31 @@ export function StudioArt() {
   </figure>;
 }
 
-export function AbTestArt() {
-  return <figure className="art art-pair">
-    <div><Ad asset={adidasLarge} /><p><b>60</b>Design A</p></div>
-    <div className="is-better"><Ad asset={adidasRecreatedLarge} notice={false} /><p><b>75</b>Design B</p></div>
+const designs = [
+  { name: "Design A", asset: adidasLarge, performance: 60, clarity: 80, layout: 40 },
+  { name: "Design B", asset: adidasRecreatedLarge, performance: 75, clarity: 95, layout: 45 },
+] as const;
+
+function Gauge({ label, value }: { label: string; value: number }) {
+  return <div className="score score-gauge">
+    {label}
+    <svg viewBox="0 0 48 27" aria-hidden="true"><path d="M5 24a19 19 0 0 1 38 0" pathLength={100} /><path className={value >= 70 ? "is-good" : "is-fair"} d="M5 24a19 19 0 0 1 38 0" pathLength={100} strokeDasharray={`${value} 100`} /></svg>
+    <b>{value}%</b>
+  </div>;
+}
+
+/** scores: show performance, clarity and layout under each design (landing page). */
+export function AbTestArt({ scores = false }: { scores?: boolean }) {
+  return <figure className={scores ? "art art-pair art-scores" : "art art-pair"}>
+    {designs.map((design, index) => <div className={index === 1 ? "is-better" : undefined} key={design.name}>
+      <Ad asset={design.asset} notice={index === 0} />
+      <p>{!scores && <b>{design.performance}</b>}{design.name}</p>
+      {scores && <div className="scores">
+        <div className="score score-bar">Performance<b>{design.performance}</b><i aria-hidden="true"><i style={{ width: `${design.performance}%` }} /></i></div>
+        <Gauge label="Clarity" value={design.clarity} />
+        <Gauge label="Layout" value={design.layout} />
+      </div>}
+    </div>)}
     <figcaption>The goal: more people notice the product first. Illustrative scores.</figcaption>
   </figure>;
 }
