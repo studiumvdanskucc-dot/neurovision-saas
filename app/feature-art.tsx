@@ -4,7 +4,7 @@
 // values and answers are illustrative, and each figure says so in its caption.
 import { sitePath } from "./site-path";
 import { AdNotice } from "./ad-notice";
-import { adidasAttention, creativeExamples, type CreativeAsset } from "./creative-examples";
+import { adidasAttention, adidasLarge, adidasRecreatedLarge, creativeExamples, type CreativeAsset } from "./creative-examples";
 import { CreativeVisual } from "./creative-visual";
 import { CartIcon, SearchIcon } from "./brand-icons";
 
@@ -55,8 +55,8 @@ function Gauge({ label, value }: { label: string; value: number }) {
 }
 
 const versions = [
-  { tag: "A", asset: adidas.original, performance: 60, clarity: 80, layout: 40, winner: false },
-  { tag: "B", asset: adidas.recreated, performance: 75, clarity: 95, layout: 45, winner: true },
+  { tag: "A", asset: adidasLarge, performance: 60, clarity: 80, layout: 40, winner: false },
+  { tag: "B", asset: adidasRecreatedLarge, performance: 75, clarity: 95, layout: 45, winner: true },
 ] as const;
 
 export function AbTestArt({ frame = "feature-media" }: { frame?: Frame }) {

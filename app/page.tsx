@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { Footer, Header } from "./site-shell";
-import { RotatingHeadline } from "./rotating-headline";
+import { TwoSecondHero } from "./two-second-hero";
+import { AskPeople } from "./ask-people";
+import { ImproveAndCompare } from "./improve-compare";
 import { KeyIcon, ShieldIcon } from "./brand-icons";
-import { WorkflowStory } from "./workflow-story";
 import { PricingComparison } from "./pricing-comparison";
 import { ANALYSIS_TOKENS, FREE_TOKENS, MIN_TOPUP_TOKENS, OWN_KEYS_DISCOUNT, OWN_KEYS_TOKEN_PRICE_CENTS, REVISION_TOKENS, STUDIO_GENERATE_TOKENS, STUDIO_OPTIMISE_TOKENS, SURVEY_QUESTIONS, TOKEN_PRICE_CENTS, euros, surveyTokens, tokenRate } from "./token-pricing-data";
 
@@ -23,26 +24,13 @@ export default function Home() {
     <>
       <Header />
       <main id="main-content">
-        <section className="hero hero-solo" id="top">
-          <div className="container hero-grid">
-            <div className="hero-copy">
-              <RotatingHeadline />
-              <p className="hero-lead">NeuroVision brings neuroscience and AI together to predict what people notice and how they read your creative. See where they look, hear what they understand, and decide with confidence before you commit to a design.</p>
-              <div className="actions">
-                <a className="btn primary" href="https://app.neurovision-ai.com/register">Try NeuroVision free <span aria-hidden="true">→</span></a>
-                <Link className="text-link" href="/how-it-works">Take a closer look <span aria-hidden="true">→</span></Link>
-              </div>
-              <p className="hero-proof">{FREE_TOKENS} free tokens to get started (no credit card required) · Powered by proprietary neuroscience research · Hosted in Europe · Pay as you go</p>
-            </div>
-          </div>
-
-        </section>
-
-        <WorkflowStory />
+        <TwoSecondHero />
+        <AskPeople />
+        <ImproveAndCompare />
 
         <section className="section home-proof" id="why">
           <div className="container home-proof-panel">
-            <div className="home-proof-lead"><h2>Evidence you can check.<br />Paid for only when you use it.</h2><p>We help marketers and designers make confident creative decisions on every piece of work, not only the big launches.</p></div>
+            <div className="home-proof-lead"><h2>Evidence you can check.<br />Paid for only when you&nbsp;use&nbsp;it.</h2><p>We help marketers and designers make confident creative decisions on every piece of work, not only the big launches.</p></div>
             <div className="home-proof-eu"><h3>Deployed in the EU. Your data, your choice.</h3><p>NeuroVision runs on European servers. Bring your own API keys for reports to keep everything in-house instead of sending data elsewhere.</p><ul><li><ShieldIcon size={18} />European servers</li><li><KeyIcon size={18} />Your own API keys</li></ul></div>
           </div>
         </section>

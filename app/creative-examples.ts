@@ -39,6 +39,12 @@ export type CreativeAsset = { src: string; width: number; height: number; alt: s
 // NeuroVision attention heatmap of the original Adidas ad, without area labels.
 export const adidasAttention: CreativeAsset = { src: "/assets/examples/adidas-original-attention.webp", width: 516, height: 735, alt: "NeuroVision attention heatmap over the original Adidas ad: attention gathers on the runner's head and upper body" };
 
+// Lighter files of the same pictures for the home page. The original and its heatmap
+// use the sharper copy of the ad from the designer's file.
+export const adidasLarge: CreativeAsset = { src: "/assets/examples/adidas-original-large.webp", width: 774, height: 1104, alt: creativeExamples[0].original.alt };
+export const adidasRecreatedLarge: CreativeAsset = { src: "/assets/examples/adidas-recreated-large.webp", width: 1024, height: 1536, alt: creativeExamples[0].recreated.alt };
+export const adidasAttentionLarge: CreativeAsset = { src: "/assets/examples/adidas-original-attention-large.webp", width: 774, height: 1104, alt: adidasAttention.alt };
+
 // Attention heatmaps produced by NeuroVision, already printed over the design.
 // Only examples listed here show a heatmap anywhere on the site.
 export const creativeHeatmaps: Partial<Record<CreativeExampleId, { original: CreativeAsset; recreated: CreativeAsset }>> = {
