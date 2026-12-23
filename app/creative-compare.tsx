@@ -1,38 +1,48 @@
 "use client";
-
-import { useRef, useState } from "react";
-import { creativeExamples, creativeHeatmaps, type CreativeExampleId } from "./creative-examples";
-import { CreativeVisual } from "./creative-visual";
+// The example gallery: pick a brand, see the original beside the recreated
+// version, and switch on the attention heatmaps where NeuroVision produced them.
+import { useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
+import { AdNotice } from "./ad-notice";
+import { creativeExamples, creativeHeatmaps, type CreativeAsset, type CreativeExampleId } from "./creative-examples";
 import { sitePath } from "./site-path";
 
-export function CreativeCompare({ initial = "adidas", gallery = false, compact = false }: { initial?: CreativeExampleId; gallery?: boolean; compact?: boolean }) {
-  const [active, setActive] = useState<CreativeExampleId>(initial);
+// Both versions are shown at the same height, whatever the size of the file.
+function Picture({ asset, original = false }: { asset: CreativeAsset; original?: boolean }) {
+  return <figure>
+    <span className="art-ad" style={{ "--ratio": asset.width / asset.height } as CSSProperties}><img src={sitePath(asset.src)} alt={asset.alt} width={asset.width} height={asset.height} />{original && <AdNotice />}</span>
+    <figcaption>{original ? "Original" : "Suggested"}</figcaption>
+  </figure>;
+}
+
+export function CreativeCompare() {
+  const [active, setActive] = useState<CreativeExampleId>("adidas");
   const [heatmap, setHeatmap] = useState(false);
-  const buttons = useRef<(HTMLButtonElement | null)[]>([]);
+  const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const item = creativeExamples.find(example => example.id === active) ?? creativeExamples[0];
   const heatmaps = creativeHeatmaps[item.id];
-  const showHeatmap = heatmap && Boolean(heatmaps);
-  return <div className={`creative-compare${compact ? " compact-example" : ""}`}>
-    {gallery && <div className="example-tabs" role="tablist" aria-label="Choose a creative example">{creativeExamples.map((example, index) => <button key={example.id} type="button" role="tab" id={`creative-tab-${example.id}`} aria-selected={active === example.id} aria-controls="creative-panel" tabIndex={active === example.id ? 0 : -1} ref={element => { buttons.current[index] = element; }} onClick={() => { setActive(example.id); setHeatmap(false); }} onKeyDown={event => {
-      let next = index;
-      if (event.key === "ArrowRight") next = (index + 1) % creativeExamples.length;
-      else if (event.key === "ArrowLeft") next = (index + creativeExamples.length - 1) % creativeExamples.length;
-      else if (event.key === "Home") next = 0;
-      else if (event.key === "End") next = creativeExamples.length - 1;
-      else return;
-      event.preventDefault(); setActive(creativeExamples[next].id); setHeatmap(false); buttons.current[next]?.focus();
-    }}>{example.name}</button>)}</div>}
-    <div id={gallery ? "creative-panel" : undefined} role={gallery ? "tabpanel" : undefined} aria-labelledby={gallery ? `creative-tab-${active}` : undefined} tabIndex={gallery ? 0 : undefined}>
-      <div className="creative-pair">
-        {([ ["Original", showHeatmap && heatmaps ? heatmaps.original : item.original], ["Recreated", showHeatmap && heatmaps ? heatmaps.recreated : item.recreated] ] as const).map(([label, asset]) => <figure key={`${active}-${label}-${showHeatmap}`}>
-          <figcaption><span>{label}</span><a href={sitePath(asset.src)} target="_blank" rel="noreferrer" aria-label={`View full-size ${label.toLowerCase()} ${item.name} creative`}>View full size <span aria-hidden="true">→</span></a></figcaption>
-          <CreativeVisual asset={asset} priority={compact} notice={label === "Original"} />
-        </figure>)}
-      </div>
-      {!compact && heatmaps && <div className="example-controls"><button className="heatmap-toggle" type="button" aria-pressed={heatmap} onClick={() => setHeatmap(value => !value)}><span className="toggle-track" aria-hidden="true"><i /></span>Attention heatmaps</button><p className="fine-print">{heatmap ? "NeuroVision attention heatmaps, with the share of attention on each area." : "Switch on to see NeuroVision’s attention heatmaps for both versions."}</p></div>}
-      <p className="example-summary" aria-live="polite">{item.summary}</p>
-      {!compact && <details className="reading-details" key={active}><summary>What changed, and what should be tested?<span aria-hidden="true">+</span></summary><div><p>{item.changes}</p><p>{item.question}</p></div></details>}
+  const { original, recreated } = heatmap && heatmaps ? heatmaps : item;
+
+  const choose = (index: number) => { setActive(creativeExamples[index].id); setHeatmap(false); };
+  const onKeyDown = (event: KeyboardEvent, index: number) => {
+    const last = creativeExamples.length - 1;
+    const next = event.key === "ArrowRight" ? (index === last ? 0 : index + 1) : event.key === "ArrowLeft" ? (index === 0 ? last : index - 1) : event.key === "Home" ? 0 : event.key === "End" ? last : null;
+    if (next === null) return;
+    event.preventDefault();
+    choose(next);
+    tabs.current[next]?.focus();
+  };
+
+  return <div className="gallery">
+    <div className="gallery-bar">
+      <div className="gallery-tabs" role="tablist" aria-label="Choose an example">{creativeExamples.map((example, index) => <button key={example.id} type="button" role="tab" id={`example-${example.id}`} aria-selected={active === example.id} aria-controls="example-panel" tabIndex={active === example.id ? 0 : -1} ref={element => { tabs.current[index] = element; }} onClick={() => choose(index)} onKeyDown={event => onKeyDown(event, index)}>{example.name}</button>)}</div>
+      {heatmaps && <button className="switch" type="button" role="switch" aria-checked={heatmap} onClick={() => setHeatmap(on => !on)}><i aria-hidden="true" />Show heatmaps</button>}
     </div>
-    <p className="example-disclosure">Independent creative examples. No brand affiliation or measured improvement is implied.</p>
+    <div id="example-panel" role="tabpanel" aria-labelledby={`example-${active}`} tabIndex={0}>
+      <div className={active === "adobe" ? "gallery-pair is-small" : "gallery-pair"} key={`${active}-${heatmap}`}>
+        <Picture asset={original} original />
+        <Picture asset={recreated} />
+      </div>
+      <p className="gallery-text" aria-live="polite">{heatmap && heatmaps ? "NeuroVision’s attention heatmaps, with the share of attention on each area." : item.summary}</p>
+    </div>
   </div>;
 }

@@ -28,10 +28,6 @@ export function surveyTokens(responses: number) {
   return SURVEY_FIRST_100_TOKENS + Math.ceil((responses - 100) / 100) * SURVEY_EXTRA_BLOCK_TOKENS;
 }
 
-export function projectTokens(images: number, responses: number) {
-  return images * ANALYSIS_TOKENS + surveyTokens(responses);
-}
-
 // Survey sizes offered in the calculator. Any size works with surveyTokens().
 export const surveySizes = [25, 50, 100, 200, 250, 300, 500] as const;
 
@@ -67,14 +63,3 @@ export const OWN_KEYS_TOKEN_PRICE_CENTS = TOKEN_PRICE_CENTS * (1 - OWN_KEYS_DISC
 export function tokenRate(cents: number) {
   return new Intl.NumberFormat("en-IE", { style: "currency", currency: "EUR", minimumFractionDigits: 2, maximumFractionDigits: 3 }).format(cents / 100);
 }
-
-export const tokenActions = [
-  { name: "Analyse one image", detail: "Predicted attention heatmap + AI critique", tokens: ANALYSIS_TOKENS },
-  { name: "Ask 25 AI audience profiles", detail: "Simulated survey responses + summary report", tokens: surveyTokens(25) },
-  { name: "Ask 50 AI audience profiles", detail: "Simulated survey responses + summary report", tokens: surveyTokens(50) },
-  { name: "Ask 100 AI audience profiles", detail: "Simulated survey responses + summary report", tokens: surveyTokens(100) },
-  { name: "Each additional block of up to 100 profiles", detail: "Additional responses within the same survey + updated combined report", tokens: SURVEY_EXTRA_BLOCK_TOKENS },
-  { name: "Optimise an existing design", detail: "Assess the original, produce one revised image, then re-analyse it", tokens: STUDIO_OPTIMISE_TOKENS },
-  { name: "Generate a new design", detail: "Generate an initial image, assess it, produce one refined version, then re-analyse it", tokens: STUDIO_GENERATE_TOKENS },
-  { name: "Additional requested design revision", detail: "One further edited image + re-analysis", tokens: REVISION_TOKENS },
-] as const;

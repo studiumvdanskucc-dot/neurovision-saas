@@ -33,8 +33,7 @@ function Profile({ x, y, tone }: { x: number; y: number; tone: number }) {
 
 export function GazeStudyArt() {
   return <svg className="study-art" viewBox="0 0 520 300" role="img" aria-label="A participant looks at an ad while an eye tracker under the screen records where their eyes go. A small card shows the NeuroVision heatmap for the same ad, to compare with the recorded gaze.">
-    <rect x="0" y="0" width="520" height="300" rx="22" fill="#eef3ff" />
-    <circle cx="430" cy="58" r="90" fill="#dde7ff" />
+    <rect width="520" height="300" rx="25" fill="#edf2fb" />
     {/* desk */}
     <rect x="160" y="214" width="320" height="10" rx="5" fill="#b9c6e4" />
     <rect x="440" y="224" width="10" height="60" rx="4" fill="#b9c6e4" />
@@ -74,10 +73,10 @@ export function GazeStudyArt() {
     {/* eye tracker under the screen */}
     <rect x="300" y="196" width="40" height="9" rx="4.5" fill="#0e1424" />
     <circle cx="310" cy="200.5" r="2" fill="#ff4234" />
-    <text x="270" y="40" className="study-art-label" fill="#e60f57">Recorded gaze</text>
+    <text x="270" y="40" className="study-art-label" fill="#c00d49">Recorded gaze</text>
     {/* predicted heatmap card */}
-    <g transform="translate(356 226) rotate(-3)">
-      <rect width="138" height="62" rx="10" fill="#fff" stroke="#d5dceb" />
+    <g transform="translate(346 226) rotate(-3)">
+      <rect width="150" height="62" rx="10" fill="#fff" />
       <rect x="8" y="8" width="62" height="46" rx="5" fill="#f3f5fa" />
       <radialGradient id="study-heat" cx="50%" cy="50%" r="50%"><stop offset="0" stopColor="#ff2400" /><stop offset=".45" stopColor="#ffd000" /><stop offset=".8" stopColor="#58ed78" stopOpacity=".6" /><stop offset="1" stopColor="#58ed78" stopOpacity="0" /></radialGradient>
       <ellipse cx="52" cy="38" rx="18" ry="15" fill="url(#study-heat)" />
@@ -90,17 +89,16 @@ export function GazeStudyArt() {
 
 export function SurveyStudyArt() {
   return <svg className="study-art" viewBox="0 0 520 300" role="img" aria-label="Real participants answer a questionnaire on their phones, and a group of AI audience profiles answers the same questionnaire. Both groups then rank the same creatives.">
-    <rect x="0" y="0" width="520" height="300" rx="22" fill="#fff1f6" />
-    <circle cx="90" cy="250" r="110" fill="#ffe3ee" />
+    <rect width="520" height="300" rx="25" fill="#edf2fb" />
     {/* people */}
     <Bust x={62} y={130} i={0} phone />
     <Bust x={116} y={112} i={2} />
     <Bust x={128} y={176} i={4} scale={1.05} phone />
     <Bust x={56} y={196} i={3} scale={.95} />
-    <text x="30" y="40" className="study-art-label" fill="#d0187a">People</text>
+    <text x="30" y="40" className="study-art-label" fill="#ad1166">People</text>
     {/* the same questionnaire */}
     <g transform="translate(196 44)">
-      <rect width="128" height="176" rx="14" fill="#fff" stroke="#f1c3d4" />
+      <rect width="128" height="176" rx="14" fill="#fff" />
       <rect x="14" y="14" width="60" height="8" rx="4" fill="#1b2440" />
       <rect x="14" y="28" width="96" height="6" rx="3" fill="#c4cad7" />
       {[0, 1, 2, 3].map(row => <g key={row} transform={`translate(14 ${52 + row * 28})`}>
@@ -118,19 +116,19 @@ export function SurveyStudyArt() {
     </defs>
     {/* AI profiles */}
     {[0, 1, 2].map(r => [0, 1, 2].map(c => <Profile key={`${r}-${c}`} x={392 + c * 46} y={90 + r * 50} tone={r * 3 + c} />))}
-    <text x="380" y="40" className="study-art-label" fill="#1261ff">AI profiles</text>
+    <text x="380" y="40" className="study-art-label" fill="#0a4fe0">AI profiles</text>
     {/* the rankings, compared */}
-    <g transform="translate(150 246)">
-      <rect width="220" height="38" rx="19" fill="#fff" stroke="#e3e7ef" />
-      {["B", "A", "C"].map((tag, k) => <g key={tag} transform={`translate(${16 + k * 30} 9)`}><rect width="22" height="20" rx="6" fill="#ffe0ea" /><text x="11" y="14.5" textAnchor="middle" className="study-art-label" fill="#d0187a">{tag}</text></g>)}
+    <g transform="translate(145 246)">
+      <rect width="230" height="38" rx="19" fill="#fff" />
+      {["B", "A", "C"].map((tag, k) => <g key={tag} transform={`translate(${16 + k * 30} 9)`}><rect width="22" height="20" rx="6" fill="#ffe0ea" /><text x="11" y="14.5" textAnchor="middle" className="study-art-label" fill="#ad1166">{tag}</text></g>)}
       <text x="110" y="24" textAnchor="middle" className="study-art-label" fill="#1b2440">=?</text>
-      {["B", "A", "C"].map((tag, k) => <g key={tag} transform={`translate(${136 + k * 30} 9)`}><rect width="22" height="20" rx="6" fill="#dbe6ff" /><text x="11" y="14.5" textAnchor="middle" className="study-art-label" fill="#1261ff">{tag}</text></g>)}
+      {["B", "A", "C"].map((tag, k) => <g key={tag} transform={`translate(${132 + k * 30} 9)`}><rect width="22" height="20" rx="6" fill="#dbe6ff" /><text x="11" y="14.5" textAnchor="middle" className="study-art-label" fill="#0a4fe0">{tag}</text></g>)}
     </g>
   </svg>;
 }
 
-export function RedesignStudyArt() {
-  const Poster = ({ x, tag, better }: { x: number; tag: string; better?: boolean }) => <g transform={`translate(${x} 34)`}>
+function Poster({ x, tag, better }: { x: number; tag: string; better?: boolean }) {
+  return <g transform={`translate(${x} 34)`}>
     <rect width="112" height="146" rx="12" fill="#fff" stroke={better ? "#1261ff" : "#d5dceb"} strokeWidth={better ? 2 : 1} />
     <rect x="12" y="14" width={better ? 80 : 56} height={better ? 12 : 7} rx="4" fill="#1b2440" />
     <rect x="12" y={better ? 32 : 26} width="62" height="6" rx="3" fill="#c4cad7" />
@@ -141,13 +139,15 @@ export function RedesignStudyArt() {
     <g transform="translate(86 118)"><rect x="0" y="6" width="14" height="11" rx="2.5" fill="#870038" /><path d="M3 6 V3.5 a4 4 0 0 1 8 0 V6" fill="none" stroke="#870038" strokeWidth="2" /></g>
     <g transform={`translate(${better ? 84 : 92} -12)`}><rect width={better ? 36 : 22} height="22" rx="11" fill={better ? "#1261ff" : "#1b2440"} /><text x={better ? 18 : 11} y="15" textAnchor="middle" className="study-art-label" fill="#fff">{tag}</text></g>
   </g>;
+}
+
+export function RedesignStudyArt() {
   return <svg className="study-art" viewBox="0 0 520 300" role="img" aria-label="An original ad and a redesigned version with the logo and packshot locked. Fresh participants each see only one of the two versions.">
-    <rect x="0" y="0" width="520" height="300" rx="22" fill="#fff4ec" />
-    <circle cx="260" cy="110" r="96" fill="#ffe6d6" />
+    <rect width="520" height="300" rx="25" fill="#edf2fb" />
     <Poster x={86} tag="A" />
     <Poster x={322} tag="New" better />
-    <g transform="translate(236 86)"><circle cx="24" cy="24" r="24" fill="#fff" stroke="#f3c7a8" /><text x="24" y="29" textAnchor="middle" className="study-art-label" fill="#d5520c">vs</text></g>
-    <path d="M260 196 V290" stroke="#f3c7a8" strokeWidth="2" strokeDasharray="5 5" />
+    <g transform="translate(236 86)"><circle cx="24" cy="24" r="24" fill="#fff" /><text x="24" y="29" textAnchor="middle" className="study-art-label" fill="#b04206">vs</text></g>
+    <path d="M260 196 V290" stroke="#b9c6e4" strokeWidth="2" strokeDasharray="5 5" />
     {/* fresh participants: each group sees one version only */}
     <Bust x={84} y={226} i={1} scale={.78} />
     <Bust x={142} y={232} i={5} scale={.78} />

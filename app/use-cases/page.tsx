@@ -10,7 +10,7 @@ export default function UseCasesMoved() {
   return <main id="main-content" className="legal"><div className="container legal-shell">
     <meta httpEquiv="refresh" content={`0; url=${target}`} />
     <h1>Use cases have moved.</h1>
-    <p className="legal-date">They are now part of the Examples page.</p>
+    <p>They are now part of the Examples page.</p>
     <Link className="btn primary" href="/case-studies#use-cases">Go to examples and use cases <span aria-hidden="true">→</span></Link>
   </div></main>;
 }

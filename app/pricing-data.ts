@@ -1,16 +1,15 @@
 export const agencyPackages = [
   {
-    label: "Diagnose and improve",
     name: "Signal Review",
-    description: "A focused scientific evaluation of one campaign direction, with practical improvements your team can use immediately.",
+    description: "A scientific review of one campaign direction, with practical improvements your team can use right away.",
     price: "€690",
     features: [
       "Up to 3 static assets or 1 landing page",
       "NeuroVision heatmaps & design psychology",
       "What is seen, missed and misunderstood",
       "Agentic audience pulse for 1 target profile",
-      "Prioritized GenAI recommendations",
-      "2 generated optimization variants",
+      "Prioritised GenAI recommendations",
+      "2 generated optimisation variants",
       "Up to 3 platform-ready resizes",
       "Annotated report + A/B comparison",
       "30-minute expert readout",
@@ -18,9 +17,8 @@ export const agencyPackages = [
     ],
   },
   {
-    label: "The complete diagnostic",
     name: "Performance Deep Dive",
-    description: "Our strongest analysis package for teams deciding between concepts or preparing a campaign for meaningful media spend.",
+    description: "Our strongest analysis, for teams choosing between concepts or preparing a campaign for serious media spend.",
     price: "€1,390",
     features: [
       "Up to 6 assets or 2 creative concepts",
@@ -29,18 +27,16 @@ export const agencyPackages = [
       "Agentic survey across 3 audience profiles",
       "Semantic, cultural & geographic risk review",
       "A/B comparison across concepts",
-      "3 generated optimization variants",
+      "3 generated optimisation variants",
       "Up to 6 platform-ready resizes",
       "Executive report + 60-minute workshop",
       "One recommendation feedback round",
       "Human-led production redesign",
     ],
-    featured: true,
   },
   {
-    label: "Analysis, redesign, proof",
     name: "Creative Lab",
-    description: "A full optimization sprint: diagnose the campaign, redesign its most important moments and test the improved directions again.",
+    description: "A full sprint. We diagnose the campaign, redesign its most important moments and test the new directions again.",
     price: "€2,790",
     features: [
       "Up to 10 assets or 3 creative concepts",

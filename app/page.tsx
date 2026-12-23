@@ -3,58 +3,49 @@ import { Footer, Header } from "./site-shell";
 import { TwoSecondHero } from "./two-second-hero";
 import { AskPeople } from "./ask-people";
 import { ImproveAndCompare } from "./improve-compare";
-import { KeyIcon, ShieldIcon } from "./brand-icons";
+import { ClosingCTA } from "./page-parts";
 import { PricingComparison } from "./pricing-comparison";
-import { ANALYSIS_TOKENS, FREE_TOKENS, MIN_TOPUP_TOKENS, OWN_KEYS_DISCOUNT, OWN_KEYS_TOKEN_PRICE_CENTS, REVISION_TOKENS, STUDIO_GENERATE_TOKENS, STUDIO_OPTIMISE_TOKENS, SURVEY_QUESTIONS, TOKEN_PRICE_CENTS, euros, surveyTokens, tokenRate } from "./token-pricing-data";
+import { ANALYSIS_TOKENS, FREE_TOKENS, MIN_TOPUP_TOKENS, OWN_KEYS_DISCOUNT, OWN_KEYS_TOKEN_PRICE_CENTS, STUDIO_GENERATE_TOKENS, STUDIO_OPTIMISE_TOKENS, TOKEN_PRICE_CENTS, euros, surveyTokens, tokenRate } from "./token-pricing-data";
 
 const price = (tokens: number) => euros(tokens * TOKEN_PRICE_CENTS);
 
 const faqs = [
   ["What can I analyse?", "Upload an ad, social creative, landing page, website screenshot, packaging concept, product image or marketplace listing."],
-  ["Do I need eye-tracking equipment?", "No. NeuroVision uses predictive models built on neuroscience research and trained on behavioural, cognitive and eye-tracking data, so teams can evaluate early creative in the browser."],
-  ["How do tokens work?", `New accounts start with ${FREE_TOKENS} free tokens. After that, top up one token balance and spend it as you use NeuroVision. Each token costs ${euros(TOKEN_PRICE_CENTS)}, excluding VAT. An image analysis uses ${ANALYSIS_TOKENS} tokens (${price(ANALYSIS_TOKENS)}); a survey of 25 AI audience profiles, with up to ${SURVEY_QUESTIONS} questions each, uses ${surveyTokens(25)} tokens (${price(surveyTokens(25))}). In Generative Studio, optimising a design uses ${STUDIO_OPTIMISE_TOKENS} tokens (${price(STUDIO_OPTIMISE_TOKENS)}) and generating a new one uses ${STUDIO_GENERATE_TOKENS} (${price(STUDIO_GENERATE_TOKENS)}); both include a re-analysis, and each extra revision uses ${REVISION_TOKENS} (${price(REVISION_TOKENS)}). Your balance reduces with each action. Resizing is quoted separately.`],
-  ["Is there a subscription or a minimum term?", `No. You top up a token balance when you choose, from ${MIN_TOPUP_TOKENS} tokens (${price(MIN_TOPUP_TOKENS)}), and spend it as you work. There is no monthly plan and no licence.`],
-  ["Can I use my own API keys?", `Yes. Connect your own AI provider keys for reports to keep that data in your own accounts instead of sending it elsewhere. Every price then drops by ${Math.round(OWN_KEYS_DISCOUNT * 100)}%, to ${tokenRate(OWN_KEYS_TOKEN_PRICE_CENTS)} per token. NeuroVision itself runs on European servers.`],
-  ["How is NeuroVision different from other attention-testing tools?", "We are independent and open about our method. Our attention model builds on state-of-the-art published models, refined with our specific research data. It is deployed in Europe and validated in university studies, with full results published in early 2027. Beyond where people look, NeuroVision shows how they read a creative and helps you decide what to change. And you pay per action, not per month."],
-  ["Can Generative Studio make production-ready designs?", "Not yet, but that’s where we’re heading. Generative Studio already suggests revisions and re-checks them against the original, so you can see what is likely to work better. Image generation is getting better every month, but today’s technology can’t yet guarantee production-ready artwork, so your designers should finish the final version. We’re working to push it further, and as soon as it can deliver production-ready designs, we’ll let you know."],
+  ["Do I need eye-tracking equipment?", "No. NeuroVision uses predictive models built on neuroscience research and trained on behavioural, cognitive and eye-tracking data. It all runs in your browser."],
+  ["How do tokens work?", `You top up one balance and spend it as you work. One token costs ${euros(TOKEN_PRICE_CENTS)}, excluding VAT, and new accounts start with ${FREE_TOKENS} for free. An image analysis uses ${ANALYSIS_TOKENS} tokens (${price(ANALYSIS_TOKENS)}). A survey of 25 people uses ${surveyTokens(25)} (${price(surveyTokens(25))}), a suggested redesign ${STUDIO_OPTIMISE_TOKENS} (${price(STUDIO_OPTIMISE_TOKENS)}) and a completely new design ${STUDIO_GENERATE_TOKENS} (${price(STUDIO_GENERATE_TOKENS)}).`],
+  ["Is there a subscription or a minimum term?", `No. You top up when you choose, from ${MIN_TOPUP_TOKENS} tokens (${price(MIN_TOPUP_TOKENS)}). There is no monthly plan and no licence.`],
+  ["Can I use my own API keys?", `Yes. Connect your own AI provider keys, and reports run through your own accounts. Every price then drops by ${Math.round(OWN_KEYS_DISCOUNT * 100)}%, to ${tokenRate(OWN_KEYS_TOKEN_PRICE_CENTS)} per token. NeuroVision itself runs on European servers.`],
+  ["How is NeuroVision different from other attention-testing tools?", "We are independent and open about our method. Our attention model builds on published research, refined with our own research data, and validation studies with university researchers are under way. Beyond where people look, NeuroVision shows how they read a design and helps you decide what to change. And you pay per action, not per month."],
+  ["Can Generative Studio make production-ready designs?", "Not yet, but that’s where we’re heading. It already suggests revisions and checks them against the original, so you can see what is likely to work better. Today’s image generation can’t guarantee production-ready artwork, so your designers should finish the final version. As soon as that changes, we’ll let you know."],
 ];
 
 export default function Home() {
-  return (
-    <>
-      <Header />
-      <main id="main-content">
-        <TwoSecondHero />
-        <AskPeople />
-        <ImproveAndCompare />
+  return <>
+    <Header />
+    <main id="main-content">
+      <TwoSecondHero />
+      <AskPeople />
+      <ImproveAndCompare />
 
-        <section className="section home-proof" id="why">
-          <div className="container home-proof-panel">
-            <div className="home-proof-lead"><h2>Evidence you can check.<br />Paid for only when you&nbsp;use&nbsp;it.</h2><p>We help marketers and designers make confident creative decisions on every piece of work, not only the big launches.</p></div>
-            <div className="home-proof-eu"><h3>Deployed in the EU. Your data, your choice.</h3><p>NeuroVision runs on European servers. Bring your own API keys for reports to keep everything in-house instead of sending data elsewhere.</p><ul><li><ShieldIcon size={18} />European servers</li><li><KeyIcon size={18} />Your own API keys</li></ul></div>
-          </div>
-        </section>
+      <section className="section after" id="pricing"><div className="container">
+        <h2>Pay for the tests you run, not the months in between.</h2>
+        <p className="intro">One balance for every tool. New accounts start with {FREE_TOKENS} free tokens, worth {price(FREE_TOKENS)} of testing.</p>
+        <PricingComparison />
+        <Link className="btn primary" href="/pricing">Work out your price <span aria-hidden="true">→</span></Link>
+      </div></section>
 
-        <section className="section pricing" id="pricing">
-          <div className="container">
-            <div className="pricing-head"><h2>Top up once. Spend as you work.</h2><p>One token balance for every tool. New accounts start with {FREE_TOKENS} free tokens, worth {euros(FREE_TOKENS * TOKEN_PRICE_CENTS)} of testing. After that, every token costs {euros(TOKEN_PRICE_CENTS)}, excluding VAT. No plans or monthly subscriptions.</p></div><PricingComparison details={false} />
-          </div>
-        </section>
+      <section className="section after"><div className="container pair">
+        <div id="why"><h2>Hosted in Europe.</h2><p>NeuroVision runs on European servers. You can also connect your own API keys, so reports run through your own provider accounts.</p></div>
+        <div id="agency"><h2>Prefer us to do the work?</h2><p>Our specialists can analyse your campaign, improve the design and test it again. Projects start at €690, excluding VAT.</p><Link className="text-link" href="/pricing#agency">See expert services <span aria-hidden="true">→</span></Link></div>
+      </div></section>
 
-        <section className="section agency-pricing agency-teaser" id="agency">
-          <div className="container"><h2>Prefer us to do the work?</h2><p>Our specialists can analyse your campaign, improve the design and test it again. One-off projects start at €690, excluding VAT.</p><Link className="btn primary" href="/pricing#agency">Explore expert services <span aria-hidden="true">→</span></Link></div>
-        </section>
+      <section className="section after"><div className="container pair">
+        <div><h2>Common questions.</h2><p>Something else on your mind? <a href="mailto:info@neurovision-ai.com">Write to our team.</a></p></div>
+        <div className="faq">{faqs.map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}</div>
+      </div></section>
 
-        <section className="section faq">
-          <div className="container faq-grid">
-            <div><h2>Common questions.</h2><p>Still deciding how NeuroVision fits? <a href="mailto:info@neurovision-ai.com">Talk to our team.</a></p></div>
-            <div>{faqs.map(([q,a], index) => <details key={q} open={index===0}><summary>{q}<span>+</span></summary><p>{a}</p></details>)}</div>
-          </div>
-        </section>
-
-        <section className="final-cta"><div className="container"><h2>Try it with your own creative.</h2><p>Upload a visual, see what people notice and understand, and decide what to change next.</p><div className="actions center"><a className="btn white" href="https://app.neurovision-ai.com/register">Try NeuroVision free →</a><a className="btn ghost" href="mailto:info@neurovision-ai.com?subject=NeuroVision%20demo">Book a demo</a></div><small>Start with {FREE_TOKENS} free tokens. One token system for every tool. No subscription.</small></div></section>
-      </main>
-      <Footer />
-    </>
-  );
+      <ClosingCTA />
+    </main>
+    <Footer />
+  </>;
 }

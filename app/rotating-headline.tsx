@@ -2,9 +2,10 @@
 // Homepage headline: "Make your creative" + a rotating phrase on the signature gradient.
 // Both lines share the H1's typography exactly (family, size, weight, tracking, leading);
 // only the gradient marks the second line. The phrase changes every 3 seconds with no
-// controls. The gradient box animates its width to the next phrase, measured in the
-// H1's own font, so the font size never changes and nothing around it moves.
-// One phrase at a time: the current one leaves completely before the next appears.
+// controls. One phrase at a time: the current one leaves completely before the next appears.
+// While a phrase stands still the box simply wraps its words, so it always fits, at any
+// window size. Only during a change does it get a width, given in em, to glide from the
+// old phrase to the new one.
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
 export const HEADLINE_LEAD = "Make your creative";
@@ -25,16 +26,17 @@ export function RotatingHeadline() {
   const [widths, setWidths] = useState<number[] | null>(null);
   const measure = useRef<HTMLSpanElement>(null);
 
-  // Measure every phrase in the H1's font; again on resize and once web fonts are ready.
+  // Measure every phrase in the H1's font; again whenever the font or its size changes.
   useLayoutEffect(() => {
+    const items = Array.from(measure.current?.querySelectorAll<HTMLElement>("[data-phrase]") ?? []);
+    if (!items.length) return;
     const read = () => {
-      const items = measure.current?.querySelectorAll<HTMLElement>("[data-phrase]");
-      if (items) setWidths(Array.from(items, item => item.getBoundingClientRect().width));
+      const em = parseFloat(getComputedStyle(items[0]).fontSize);
+      setWidths(items.map(item => item.getBoundingClientRect().width / em));
     };
     read();
     const observer = new ResizeObserver(read);
-    if (measure.current) observer.observe(measure.current);
-    document.fonts?.ready.then(read).catch(() => {});
+    items.forEach(item => observer.observe(item));
     return () => observer.disconnect();
   }, []);
 
@@ -58,7 +60,7 @@ export function RotatingHeadline() {
     <span className="rh-line">{HEADLINE_LEAD}</span>{" "}
     <span className="rh-line rh-line-highlight">
       <span className="sr-only">{HEADLINE_PHRASES[0]}</span>
-      <span className="rh-pill" aria-hidden="true" style={widths ? { width: widths[index] } : undefined}>
+      <span className="rh-pill" aria-hidden="true" style={widths && phase !== "idle" ? { width: `${widths[index].toFixed(3)}em` } : undefined}>
         <span className={phase === "out" ? "rh-phrase is-leaving" : phase === "in" ? "rh-phrase is-entering" : "rh-phrase"} key={index}>{HEADLINE_PHRASES[index]}</span>
       </span>
       {/* Invisible copies in the same font, used only to measure each phrase's width. */}

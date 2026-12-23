@@ -35,7 +35,7 @@ export function Header() {
     };
   }, []);
   const links = navigation.map(([href, label]) => (
-    <Link href={href} key={href} aria-current={(href === "/" ? pathname === "/" || pathname === sitePath("/") : pathname?.replace(/\/$/, "").endsWith(href)) ? "page" : undefined}>{label}</Link>
+    <Link href={href} key={href} aria-current={pathname?.replace(/\/$/, "").endsWith(href) ? "page" : undefined}>{label}</Link>
   ));
   return (
     <header className="header">
@@ -67,23 +67,16 @@ export function Header() {
 export function Footer() {
   return (
     <footer className="footer">
-      <div className="container">
-        <Link className="footer-difference" href="/about#why-neurovision-is-different">
-          <strong>Why NeuroVision is different</strong>
-          <i aria-hidden="true">→</i>
-        </Link>
-      </div>
       <div className="container footer-grid">
-        <div className="footer-main">
+        <div>
           <Link className="brand" href="/" aria-label="NeuroVision home"><img src={sitePath("/logo.webp")} alt="" width="38" height="38" /><span><strong>NeuroVision</strong></span></Link>
           <p>Attention science and AI tools for testing creative before launch.</p>
-          <a href="mailto:info@neurovision-ai.com">info@neurovision-ai.com</a>
         </div>
-        <div><strong>Explore</strong><Link href="/how-it-works">How it works</Link><Link href="/case-studies">Examples &amp; use cases</Link><Link href="/science">Science &amp; validation</Link></div>
-        <div><strong>Work with us</strong><Link href="/pricing">Token pricing</Link><Link href="/pricing#agency">Expert services</Link><Link href="/about">About NeuroVision</Link><a href="mailto:info@neurovision-ai.com?subject=NeuroVision%20demo">Request a demo</a></div>
-        <div><strong>Legal</strong><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link></div>
+        <nav aria-label="Pages"><Link href="/how-it-works">How it works</Link><Link href="/case-studies">Examples</Link><Link href="/science">Science</Link><Link href="/pricing">Pricing</Link></nav>
+        <nav aria-label="Company"><Link href="/about">About us</Link><Link href="/about#why-neurovision-is-different">Why NeuroVision is different</Link><Link href="/pricing#agency">Expert services</Link><a href="mailto:info@neurovision-ai.com?subject=NeuroVision%20demo">Request a demo</a></nav>
+        <nav aria-label="Contact and legal"><a href="mailto:info@neurovision-ai.com">info@neurovision-ai.com</a><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link></nav>
+        <p className="footer-end">© {new Date().getFullYear()} NeuroVision Technologies</p>
       </div>
-      <div className="container footer-bottom"><span>© {new Date().getFullYear()} NeuroVision Technologies</span></div>
     </footer>
   );
 }

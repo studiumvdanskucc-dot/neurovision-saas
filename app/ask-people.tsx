@@ -3,9 +3,10 @@
 // words and the panel answers one statement again. How the surveys work follows
 // below. The answers are made up for the demo, and the page says so.
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { AdNotice } from "./ad-notice";
 import { adidasLarge } from "./creative-examples";
-import { ageGroups, educationLevels, incomeLevels, questionTypes, surveys } from "./survey-data";
+import { ageGroups, educationLevels, incomeLevels, surveys } from "./survey-data";
 import { sitePath } from "./site-path";
 import { euros, surveyTokens, TOKEN_PRICE_CENTS } from "./token-pricing-data";
 
@@ -115,7 +116,7 @@ export function AskPeople() {
   const total = Number(size);
   const counts = toPeople(vary(shares, [country, age, income, school].join()), total);
 
-  return <section className="section ask-people" id="audience">
+  return <section className="section" id="audience">
     <div className="container">
       <div className="ask-say">
         <h2>For everything after that, ask</h2>{" "}
@@ -132,19 +133,12 @@ export function AskPeople() {
       <p className="ask-cost"><b>{total} answers cost {euros(surveyTokens(total) * TOKEN_PRICE_CENTS)} and take minutes.</b> The answers shown here are made up.</p>
 
       <div className="ask-how">
-        <div className="ask-how-copy">
-          <h3>Want to know what high earners think of your product? Good luck getting them into a research lab for a couple of euros.</h3>
-          <p>Our agentic surveys do it in minutes. You choose the country, age, income and education, and we put your design in front of up to hundreds of AI-simulated people. Each profile draws on the cultural, behavioural and contextual knowledge held in today’s leading AI models.</p>
-          <p>For a big launch, take those answers to real customers as well.</p>
+        <h3>Some people are hard to get into a lab.</h3>
+        <div>
+          <p>High earners and specialists rarely have time for a study. Our models predict how they would answer, in minutes and for a few euros. The models are trained on behavioural, cognitive and eye-tracking data.</p>
+          <Link className="text-link" href="/how-it-works#surveys">See the three surveys <span aria-hidden="true">→</span></Link>
         </div>
-        <div className="ask-surveys">
-          <p>Every panel answers one of three surveys. Each has eight questions and builds on decades of research in psychology and consumer behaviour.</p>
-          {surveys.map(survey => <details name="survey" key={survey.key}>
-            <summary><b>{survey.name}</b><span>{surveyAsks[survey.key]}</span></summary>
-            <ol>{survey.questions.map(question => <li key={question.text}>{question.text}<small>{questionTypes[question.type]}</small></li>)}</ol>
-          </details>)}
-        </div>
-        <p className="ask-lab">Research is part of our work, too. We are currently running a consumer behaviour study at COBE Lab, Aarhus University’s Cognition and Behavior Lab.</p>
+        <ul>{surveys.map(survey => <li key={survey.key}><b>{survey.name}</b>{surveyAsks[survey.key]}</li>)}</ul>
       </div>
     </div>
   </section>;

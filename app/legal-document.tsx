@@ -19,7 +19,6 @@ function linkify(text: string, sectionIds: Set<string>): ReactNode {
 export function LegalDocument({ content }: { content: LegalDocumentContent }) {
   const ids = new Set(content.sections.map(section => section.id));
   return <>
-    <p className="kicker">Legal</p>
     <h1>{content.title}</h1>
     <p className="legal-meta">{content.meta.map(item => <span key={item}>{item}</span>)}</p>
     <div className="legal-content">

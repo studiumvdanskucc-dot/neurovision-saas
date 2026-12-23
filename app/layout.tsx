@@ -1,14 +1,10 @@
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
-import "./globals.css";
-import "./ux.css";
-import "./tokens.css";
-import "./additions.css";
-import "./brand.css";
+import "./site.css";
 import { sitePath } from "./site-path";
 
 // Type uses the system fonts: San Francisco on Apple devices, Segoe UI on
-// Windows (see brand.css), so no web fonts are downloaded.
+// Windows (see site.css), so no web fonts are downloaded.
 
 export const metadata: Metadata = {
   title: {
@@ -36,7 +32,7 @@ export const metadata: Metadata = {
   },
 };
 
-// Background images for brand.css. Set here so the paths include the GitHub Pages base path.
+// Background images for site.css. Set here so the paths include the GitHub Pages base path.
 const brandImages = {
   "--grain-gradient": `url(${sitePath("/assets/brand/grain-gradient.webp")})`,
   "--grain-noise": `url(${sitePath("/assets/brand/grain-noise.webp")})`,

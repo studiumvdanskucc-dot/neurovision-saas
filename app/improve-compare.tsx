@@ -1,6 +1,6 @@
 "use client";
 // Steps three and four on the home page: drag between the ad and its redesign,
-// then compare versions or products. The redesign, scores and shelf are
+// then compare versions or products. The redesign, scores and shop are
 // illustrative, and each demo says so.
 import { useState, type CSSProperties } from "react";
 import Link from "next/link";
@@ -8,7 +8,6 @@ import { AdNotice } from "./ad-notice";
 import { adidasLarge, adidasRecreatedLarge as recreated } from "./creative-examples";
 import { AbTestArt, ShelfArt } from "./feature-art";
 import { sitePath } from "./site-path";
-import { STUDIO_OPTIMISE_TOKENS } from "./token-pricing-data";
 
 function RedesignSlider() {
   const [split, setSplit] = useState(50);
@@ -29,14 +28,9 @@ export function ImproveAndCompare() {
         <RedesignSlider />
         <div className="improve-copy">
           <h2>Turn what you learned into a better design.</h2>
-          <p className="improve-lead">Generative Studio uses state-of-the-art generative AI to show you the improvement, for {STUDIO_OPTIMISE_TOKENS} tokens. Your designers make the final call.</p>
-          <dl className="redesign-notes">
-            <div><dt>What works</dt><dd>The runner. She draws the eye straight away.</dd></div>
-            <div><dt>What gets in the way</dt><dd>The headline is spread across her, so people have to piece it together.</dd></div>
-            <div><dt>What we suggest</dt><dd>One clear headline block beside her, with a larger logo below.</dd></div>
-          </dl>
+          <p>Generative Studio shows you what to change. In this ad, the headline runs across the runner, so people have to piece it together. We suggest one clear block beside her and a larger logo below.</p>
+          <p>Your designers make the final call.</p>
           <Link className="text-link" href="/case-studies">See more redesigns <span aria-hidden="true">→</span></Link>
-          <p className="demo-note">Illustrative redesign. Test the new version before you choose it.</p>
         </div>
       </div>
     </section>
@@ -45,8 +39,8 @@ export function ImproveAndCompare() {
       <div className="container">
         <h2 id="compete-title">Still not sure? Let&nbsp;them compete.</h2>
         <div className="compete-grid">
-          <div className="tool-ab" id="compare"><p><b>A/B Testing</b> puts two versions side by side and names the stronger one for the goal you set.</p><AbTestArt frame="layer-media" /></div>
-          <div className="tool-shelf" id="shelf"><p><b>Digital Shelf</b> places your product among its competitors, so you see whether it holds its own where people actually choose.</p><ShelfArt frame="layer-media" /></div>
+          <div id="compare"><AbTestArt /><p><b>A/B Testing</b> puts two versions side by side and names the stronger one for the goal you set.</p></div>
+          <div id="shelf"><ShelfArt /><p><b>Digital Shelf</b> places your product among its competitors, so you see whether it holds its own where people choose.</p></div>
         </div>
       </div>
     </section>

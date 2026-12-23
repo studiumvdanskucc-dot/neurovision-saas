@@ -12,7 +12,7 @@ export type Survey = { key: string; name: string; summary: string; basis: string
 export const surveys: readonly Survey[] = [
   {
     key: "emotion", name: "Emotional Response",
-    summary: "Examines how people feel about the design: their visceral, behavioural and reflective reactions to its colours, tone, content and mood.",
+    summary: "How people feel about the design: their reactions to its colours, tone, content and mood.",
     basis: "Norman’s Emotional Design theory, Russell’s Circumplex Model of Affect and pleasure-arousal-dominance frameworks",
     questions: [
       { type: "scale", text: "I feel positive emotions (e.g. happy, excited) when seeing this design.", demo: [5, 12, 27, 38, 18] },
@@ -27,8 +27,8 @@ export const surveys: readonly Survey[] = [
   },
   {
     key: "brand", name: "Brand Perception",
-    summary: "Measures trust, professionalism and the identity people perceive behind the design, and checks whether its look supports a positive view of the brand.",
-    basis: "Halo effect theory and brand personality dimensions (Aaker, 1997)",
+    summary: "What people think of the brand behind the design: whether it seems trustworthy, professional and true to itself.",
+    basis: "halo effect theory and brand personality dimensions (Aaker, 1997)",
     questions: [
       { type: "scale", text: "This design makes the brand seem trustworthy.", demo: [4, 9, 29, 39, 19] },
       { type: "scale", text: "The design gives me confidence in the brand’s professionalism.", demo: [4, 11, 24, 40, 21] },
@@ -42,7 +42,7 @@ export const surveys: readonly Survey[] = [
   },
   {
     key: "clarity", name: "Message Clarity",
-    summary: "Evaluates how efficiently the design communicates. It tests legibility, structure and whether people keep the key message.",
+    summary: "Whether the message lands: how easy the design is to read, how well it is structured and what people remember.",
     basis: "Cognitive Load Theory and UX heuristics (Nielsen, 1994)",
     questions: [
       { type: "scale", text: "The main message is easy to understand.", demo: [12, 26, 27, 24, 11] },
@@ -62,4 +62,3 @@ export const questionTypes = { scale: "Scale 1–5", choice: "Choice", open: "Op
 export const ageGroups = ["18–24", "25–34", "35–44", "45–54", "55–64", "65+"] as const;
 export const incomeLevels = ["Low", "Below Average", "Average", "Above Average", "High"] as const;
 export const educationLevels = ["No Formal Education", "Middle School", "High School", "Bachelor’s Degree", "Master’s Degree", "Doctorate"] as const;
-export const demoCountries = ["Argentina", "Australia", "Austria", "Belgium", "Brazil", "Canada", "Chile", "China", "Croatia", "Czech Republic", "Denmark", "Egypt", "Estonia", "Finland", "France", "Germany", "Greece", "Hungary", "India", "Indonesia", "Ireland", "Italy", "Japan", "Kenya", "Latvia", "Lithuania", "Mexico", "Netherlands", "New Zealand", "Nigeria", "Norway", "Poland", "Portugal", "Romania", "Singapore", "Slovakia", "Slovenia", "South Africa", "South Korea", "Spain", "Sweden", "Switzerland", "Turkey", "Ukraine", "United Arab Emirates", "United Kingdom", "United States", "Vietnam"] as const;

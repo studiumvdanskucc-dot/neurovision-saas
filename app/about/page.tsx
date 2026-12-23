@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Footer, Header } from "../site-shell";
 import { sitePath } from "../site-path";
+import { PageTop } from "../page-parts";
+import { REGISTER_URL } from "../site-links";
 import { WhyDifferent } from "../why-different";
 
 export const metadata: Metadata = { title:"About", description:"Meet the multidisciplinary team building NeuroVision." };
@@ -19,16 +21,28 @@ const team = [
   { name:"Apurv Nishit", role:"Software Developer", image:sitePath("/assets/team-apurv.webp"), linkedin:"https://www.linkedin.com/in/apurv-nishit-467a2b226/", bio:["Apurv supports platform development across the technical stack, helping NeuroVision deliver fast, scalable creative intelligence."] },
 ];
 
-function LinkedInMark(){
-  return <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.4"><rect x="2" y="2" width="16" height="16" rx="3.5"/><path d="M6.5 8.5v5.5M6.5 6v.01M9.5 14V8.5M9.5 11c0-1.6 1-2.6 2.3-2.6 1.3 0 2.2.9 2.2 2.6V14" strokeLinecap="round"/></svg>;
-}
+export default function About() {
+  return <><Header /><main id="main-content">
+    <PageTop title="Meet the minds behind NeuroVision." lead="Great technology starts with great people — and the best ideas happen when different perspectives come together." />
 
-export default function About(){
-  return <><Header/><main id="main-content">
-    <section className="page-hero about-hero"><div className="container about-hero-grid"><div><p className="kicker">About NeuroVision</p><h1>Meet the minds behind NeuroVision.</h1><p className="lead">Great technology starts with great people — and the best ideas happen when different perspectives come together.</p></div></div></section>
-    <section className="inner-section about-intro"><div className="container story-layout"><div className="story-body"><p>We bring together researchers, engineers, entrepreneurs, and creative strategists with experience spanning scientific research, artificial intelligence, global brands, and technology ventures. Working across disciplines, industries, and continents, we combine scientific rigour with technical ingenuity and commercial thinking to challenge how creative decisions are made.</p><p>We believe meaningful innovation takes more than one area of expertise. It takes people who question assumptions, explore new possibilities, and know how to turn complex ideas into something tangible.</p><p className="about-intro-close">Get to know the people bringing science, technology, and creativity together.</p></div></div></section>
-    <section className="section team"><div className="container"><div className="section-head"><div><h2>Meet the team.</h2></div></div><div className="team-grid detailed-team">{team.map(member=><article className={"founder" in member&&member.founder?"founder-card":""} key={member.name}>{member.image?<img src={member.image} alt={member.name} loading="lazy"/>:<div className="team-placeholder" aria-label={`${member.name} profile image not yet available`}><span>{member.initials}</span><i/><i/></div>}<div className="team-copy"><h3>{member.name}</h3><p className="team-role">{member.role}{"founder" in member&&member.founder&&<> · Co-founder</>}</p><a className="team-linkedin" href={member.linkedin} target="_blank" rel="noreferrer" aria-label={`${member.name} on LinkedIn`}><LinkedInMark />LinkedIn</a><details className="team-details"><summary>About {member.name.split(" ")[0]}<span aria-hidden="true">+</span></summary><div className="team-bio">{member.bio.map(paragraph=><p key={paragraph.slice(0,24)}>{paragraph}</p>)}</div></details></div></article>)}</div></div></section>
-    <WhyDifferent id="why-neurovision-is-different" citesOnSciencePage />
-    <section className="final-cta"><div className="container"><h2>Let’s work together.</h2><p>Talk to us about a project, a research question or a partnership.</p><div className="actions center"><a className="btn white" href="mailto:info@neurovision-ai.com?subject=NeuroVision%20conversation">Start a conversation →</a><a className="btn ghost" href="https://app.neurovision-ai.com/register">Try the platform</a></div></div></section>
-  </main><Footer/></>;
+    <section className="section"><div className="container pair">
+      <h2>Science, technology and creativity in one team.</h2>
+      <div><p>We bring together researchers, engineers, entrepreneurs, and creative strategists with experience spanning scientific research, artificial intelligence, global brands, and technology ventures. Working across disciplines, industries, and continents, we combine scientific rigour with technical ingenuity and commercial thinking to challenge how creative decisions are made.</p><p>We believe meaningful innovation takes more than one area of expertise. It takes people who question assumptions, explore new possibilities, and know how to turn complex ideas into something tangible.</p></div>
+    </div></section>
+
+    <section className="section after"><div className="container">
+      <h2>Meet the team.</h2>
+      <div className="people">{team.map(member => <article key={member.name}>
+        {member.image ? <img src={member.image} alt={member.name} loading="lazy" /> : <span className="person-initials" role="img" aria-label={`${member.name}, photo to follow`}>{member.initials}</span>}
+        <h3>{member.name}</h3>
+        <p>{member.role}{"founder" in member && member.founder && ", Co-founder"}</p>
+        <details><summary>About {member.name.split(" ")[0]}</summary>{member.bio.map(paragraph => <p key={paragraph.slice(0, 24)}>{paragraph}</p>)}</details>
+        <a href={member.linkedin} target="_blank" rel="noreferrer" aria-label={`${member.name} on LinkedIn`}>LinkedIn</a>
+      </article>)}</div>
+    </div></section>
+
+    <WhyDifferent id="why-neurovision-is-different" />
+
+    <section className="closing"><div className="container"><h2>Let’s work together.</h2><p>Talk to us about a project, a research question or a partnership.</p><div className="actions center"><a className="btn primary" href="mailto:info@neurovision-ai.com?subject=NeuroVision%20conversation">Start a conversation <span aria-hidden="true">→</span></a><a className="btn ghost" href={REGISTER_URL}>Try the platform</a></div></div></section>
+  </main><Footer /></>;
 }

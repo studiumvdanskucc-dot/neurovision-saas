@@ -7,12 +7,12 @@ creative optimisation.
 ## Included
 
 - SaaS-first product homepage
-- Interactive attention / interpretation / optimisation demo
+- A two-second attention test, a survey you can change and a redesign slider
 - Pay-as-you-go token pricing with a calculator (tokens and euros)
 - A comparison with other attention-testing platforms, under pricing
 - Product workflow and use cases, including A/B Testing and Digital Shelf
 - About and team page
-- Illustrative case study
+- Creative examples with real attention heatmaps
 - Privacy Policy and Terms of Use
 - Responsive desktop and mobile layouts
 
@@ -60,10 +60,9 @@ Contact links use `info@neurovision-ai.com`.
 
 Every price on the site comes from `app/token-pricing-data.ts`: the euro price
 of a token, the token cost of each action, and the top-up limits. Change a
-number there and the calculator, the cost list, the home page and the FAQ all
-follow.
+number there and the price table, the home page and the FAQ all follow.
 
-To add an action to the calculator (for example A/B Testing or Digital Shelf,
+To add an action to the price table (for example A/B Testing or Digital Shelf,
 once their token costs are decided), add its cost to that file, add a field to
 `UsagePlan` and `planTokens`, and add a row in `app/token-pricing.tsx`.
 
@@ -74,11 +73,19 @@ websites as checked in November 2026, so re-check it from time to time.
 ## Main routes
 
 - `/`
+- `/how-it-works`
+- `/case-studies` (examples and use cases)
+- `/science`
+- `/pricing`
 - `/about`
-- `/case-studies`
 - `/privacy`
 - `/terms`
 
 ## Visual design
 
-The look follows the November 2026 Figma design. `app/brand.css` is loaded last and holds the colours, type, gradient backgrounds and component styles; delete its import in `app/layout.tsx` to return to the previous look. Each tool has its own colour (`--t-attention`, `--t-audience`, `--t-studio`, `--t-ab`, `--t-shelf`), used by the tool showcase (`app/tool-showcase.tsx`, tool list in `app/tools.tsx`), the calculator cards and the feature artwork (`app/feature-art.tsx`). Logo, gradient and grain images are in `public/logo.webp` and `public/assets/brand/`.
+One stylesheet, `app/site.css`, holds the colours, type and every layout. The
+inner pages are built from a few shared parts in `app/page-parts.tsx`: the
+gradient page top, a picture beside a short text, and the closing invitation.
+A section is one heading, a few sentences and something to look at. The
+pictures of the tools are in `app/feature-art.tsx`; the logo, gradient and
+grain images are in `public/logo.webp` and `public/assets/brand/`.

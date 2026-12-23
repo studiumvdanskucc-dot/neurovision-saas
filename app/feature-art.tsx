@@ -1,105 +1,58 @@
-// Illustrations for the tool cards, following the new design: one campaign
-// (the supplied Adidas example) carried through attention, audience, studio,
-// A/B and shelf views. The attention heatmap is a NeuroVision output; other
-// values and answers are illustrative, and each figure says so in its caption.
+// Pictures of the five tools. One campaign, the supplied Adidas example, runs
+// through most of them. The heatmap is a real NeuroVision output; scores and
+// answers are illustrative, and the pictures say so.
 import { sitePath } from "./site-path";
 import { AdNotice } from "./ad-notice";
-import { adidasAttention, adidasLarge, adidasRecreatedLarge, creativeExamples, type CreativeAsset } from "./creative-examples";
-import { CreativeVisual } from "./creative-visual";
-import { CartIcon, SearchIcon } from "./brand-icons";
+import { adidasAttentionLarge, adidasLarge, adidasRecreatedLarge, creativeExamples, type CreativeAsset } from "./creative-examples";
 
-type Frame = "feature-media" | "layer-media";
-const adidas = creativeExamples[0];
+function Ad({ asset, notice = true }: { asset: CreativeAsset; notice?: boolean }) {
+  return <span className="art-ad"><img src={sitePath(asset.src)} alt={asset.alt} width={asset.width} height={asset.height} loading="lazy" />{notice && <AdNotice />}</span>;
+}
 
-export function AttentionArt({ frame = "feature-media" }: { frame?: Frame }) {
-  return <figure className={`${frame} art-attention`}>
-    <CreativeVisual asset={adidasAttention} />
-    <figcaption>NeuroVision attention heatmap · supplied Adidas example</figcaption>
+export function AttentionArt() {
+  return <figure className="art art-one"><Ad asset={adidasAttentionLarge} /></figure>;
+}
+
+export function SurveyArt() {
+  return <figure className="art art-answers">
+    <Ad asset={adidasLarge} />
+    <blockquote>“The text covers the runner, as if the brand mattered more than her.”</blockquote>
+    <blockquote>“…because it seems to be about becoming better, not just running.”</blockquote>
+    <figcaption>Illustrative answers.</figcaption>
   </figure>;
 }
 
-export function SurveyArt({ frame = "feature-media", asset = adidas.original, answers = ["“The text covers the runner, as if the brand mattered more than her.”", "“…because it seems to be about becoming better, not just running.”"] }: { frame?: Frame; asset?: CreativeAsset; answers?: readonly string[] }) {
-  return <figure className={`${frame} art-survey`}>
-    <div className="survey-setup" aria-hidden="true">
-      <span className="survey-label">Questionnaire type</span>
-      <span className="survey-select">Emotional response<i /></span>
-      <span className="survey-chips"><span>Brand perception</span><span>Message clarity</span></span>
-      <span className="survey-label">Total responders: 100</span>
-      <span className="survey-range"><i /></span>
-    </div>
-    <span className="survey-poster-host"><img className="survey-poster" src={sitePath(asset.src)} alt={asset.alt} width={asset.width} height={asset.height} loading="lazy" /><AdNotice /></span>
-    <div className="survey-answers">
-      <span className="survey-label">Some of the responses</span>
-      {answers.map(answer => <p key={answer}>{answer}</p>)}
-    </div>
-    <figcaption>Illustrative questionnaire and AI-simulated responses</figcaption>
+export function StudioArt() {
+  const fanta = creativeExamples[1];
+  return <figure className="art art-pair">
+    <div><Ad asset={fanta.original} /><p>Original</p></div>
+    <div><Ad asset={fanta.recreated} notice={false} /><p>Suggested</p></div>
   </figure>;
 }
 
-export function StudioArt({ frame = "feature-media", example = adidas }: { frame?: Frame; example?: (typeof creativeExamples)[number] }) {
-  return <figure className={`${frame} art-studio`}>
-    <div className="studio-stack">
-      <div className="studio-before"><span>Original</span><img src={sitePath(example.original.src)} alt={example.original.alt} width={example.original.width} height={example.original.height} loading="lazy" /></div>
-      <div className="studio-after"><span>Recreated</span><img src={sitePath(example.recreated.src)} alt={example.recreated.alt} width={example.recreated.width} height={example.recreated.height} loading="lazy" /><AdNotice /></div>
-    </div>
-    <figcaption>Illustrative redesign · re-test before choosing</figcaption>
+export function AbTestArt() {
+  return <figure className="art art-pair">
+    <div><Ad asset={adidasLarge} /><p><b>60</b>Design A</p></div>
+    <div className="is-better"><Ad asset={adidasRecreatedLarge} notice={false} /><p><b>75</b>Design B</p></div>
+    <figcaption>The goal: more people notice the product first. Illustrative scores.</figcaption>
   </figure>;
 }
 
-function Gauge({ label, value }: { label: string; value: number }) {
-  return <span className="ab-gauge">
-    <b>{label}</b>
-    <svg viewBox="0 0 48 28" aria-hidden="true"><path d="M5 24a19 19 0 0 1 38 0" pathLength={100} className="ab-gauge-track" /><path d="M5 24a19 19 0 0 1 38 0" pathLength={100} className={value >= 70 ? "ab-gauge-good" : "ab-gauge-fair"} strokeDasharray={`${value} 100`} /></svg>
-    <small>{value}%</small>
-  </span>;
-}
-
-const versions = [
-  { tag: "A", asset: adidasLarge, performance: 60, clarity: 80, layout: 40, winner: false },
-  { tag: "B", asset: adidasRecreatedLarge, performance: 75, clarity: 95, layout: 45, winner: true },
-] as const;
-
-export function AbTestArt({ frame = "feature-media" }: { frame?: Frame }) {
-  return <figure className={`${frame} art-ab`}>
-    <div className="ab-versions">
-      {versions.map(version => <div className={version.winner ? "ab-version is-winner" : "ab-version"} key={version.tag}>
-        <div className="ab-shot">
-          <img src={sitePath(version.asset.src)} alt={`Design ${version.tag}: ${version.asset.alt}`} width={version.asset.width} height={version.asset.height} loading="lazy" />
-          {version.tag === "A" && <AdNotice />}
-          <span className="ab-letter">{version.winner && <svg viewBox="0 0 20 10" aria-hidden="true"><path d="M1 9 2.5 1.5l4 4L10 1l3.5 4.5 4-4L19 9Z" /></svg>}{version.tag}</span>
-        </div>
-        <span className="ab-score"><b>Performance</b><strong>{version.performance}</strong><i style={{ width: `${version.performance}%` }} /></span>
-        <span className="ab-gauges"><Gauge label="Clarity" value={version.clarity} /><Gauge label="Layout" value={version.layout} /></span>
-      </div>)}
-    </div>
-    <p className="ab-goal"><span>Winner: Design B</span>Goal: more people notice the product first.</p>
-    <figcaption>Illustrative A/B result, not a measured outcome</figcaption>
-  </figure>;
-}
-
-const templates = ["Marketplace", "Store shelf", "Out-of-home", "Mall"];
 const products = [
   { src: "/assets/brand/shoe-grey.webp", alt: "Grey running shoe", yours: false },
   { src: "/assets/brand/shoe-red.webp", alt: "Navy and red running shoe", yours: true },
   { src: "/assets/brand/shoe-black.webp", alt: "Black running shoe", yours: false },
 ];
 
-export function ShelfArt({ frame = "feature-media" }: { frame?: Frame }) {
-  return <figure className={`${frame} art-shelf`}>
-    <div className="shelf-templates" aria-hidden="true">{templates.map((name, index) => <span className={index === 0 ? "on" : undefined} key={name}>{name}</span>)}</div>
-    <div className="shelf-store">
-      <div className="shelf-bar" aria-hidden="true"><span className="shelf-search"><b>Shoes</b>running shoes<SearchIcon size={14} /></span><span className="shelf-cart"><CartIcon size={14} />View cart</span></div>
-      <p className="shelf-title" aria-hidden="true">“Running shoes”<small>288 results</small></p>
-      <ul className="shelf-grid">
-        {products.map(product => <li className={product.yours ? "is-yours" : undefined} key={product.src}>
-          <img src={sitePath(product.src)} alt={product.alt} width={420} height={420} loading="lazy" />
-          <b>{product.yours ? "Your product" : "Other product"}</b>
-          <small>Running shoes · ★ 5.0</small>
-          <strong>€200</strong>
-          <span aria-hidden="true">+ Add to cart</span>
-        </li>)}
-      </ul>
+export function ShelfArt() {
+  return <figure className="art art-shelf">
+    <div className="shop">
+      <p className="shop-search" aria-hidden="true">running shoes<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4.5 4.5" /></svg></p>
+      <ul>{products.map(product => <li className={product.yours ? "is-yours" : undefined} key={product.src}>
+        <img src={sitePath(product.src)} alt={product.alt} width={420} height={420} loading="lazy" />
+        <b>{product.yours ? "Your product" : "Competitor"}</b>€200
+      </li>)}</ul>
     </div>
-    <figcaption>Illustrative marketplace layout with placement templates</figcaption>
+    <figcaption>Illustrative example.</figcaption>
   </figure>;
 }
