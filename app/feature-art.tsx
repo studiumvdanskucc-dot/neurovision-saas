@@ -23,7 +23,7 @@ export function SurveyArt({ frame = "feature-media", asset = adidas.original, an
     <div className="survey-setup" aria-hidden="true">
       <span className="survey-label">Questionnaire type</span>
       <span className="survey-select">Emotional response<i /></span>
-      <span className="survey-chips"><span>Message clarity</span><span>Brand perception</span><span>Language and humour</span></span>
+      <span className="survey-chips"><span>Brand perception</span><span>Message clarity</span></span>
       <span className="survey-label">Total responders: 100</span>
       <span className="survey-range"><i /></span>
     </div>

@@ -19,29 +19,29 @@ const panels: { title: ReactNode; copy: string; cost?: ReactNode; href: string; 
     title: <>Find what gets <em>noticed.</em></>,
     copy: "Check whether the product, headline and logo stand out. The attention model predicts where people look first, without eye-tracking equipment.",
     cost: <><b>{ANALYSIS_TOKENS} tokens</b> per image, {price(ANALYSIS_TOKENS)}</>,
-    href: "/how-it-works#attention", link: "Explore attention prediction", art: <AttentionArt />,
+    href: "/#attention", link: "Try attention prediction", art: <AttentionArt />,
   },
   {
     title: <>Look beyond the first <em>glance.</em></>,
     copy: "Ask AI audience profiles about clarity, trust and relevance. Catch what a heatmap cannot show: the wrong language for a market, a joke that misses, a message nobody can repeat.",
     cost: <><b>From {surveyTokens(25)} tokens</b> for 25 profiles, {price(surveyTokens(25))}, up to {SURVEY_QUESTIONS} questions each</>,
-    href: "/how-it-works#audience", link: "Explore audience surveys", art: <SurveyArt />,
+    href: "#surveys", link: "Explore audience surveys", art: <SurveyArt />,
   },
   {
     title: <>Make the next version <em>count.</em></>,
     copy: "Generative Studio turns the findings into a suggested revision, or a first draft from a brief, and re-checks it against the original. Image generation is improving fast, and we are pushing it as far as today’s technology allows. It can’t yet guarantee production-ready artwork, so treat each version as a strong starting point for your designers. The moment it can deliver production-ready designs, you’ll be the first to know.",
     cost: <><b>{STUDIO_OPTIMISE_TOKENS} tokens</b> to optimise, {price(STUDIO_OPTIMISE_TOKENS)} · <b>{STUDIO_GENERATE_TOKENS}</b> to generate, {price(STUDIO_GENERATE_TOKENS)}</>,
-    href: "/how-it-works#improve", link: "Explore Generative Studio", art: <StudioArt />,
+    href: "/#improve", link: "Try Generative Studio", art: <StudioArt />,
   },
   {
     title: <>Pick the stronger <em>version.</em></>,
     copy: "Put two creatives side by side with the goal you care about. NeuroVision checks both on the same measures and names the stronger one, so you know which to develop.",
-    href: "/how-it-works#compare", link: "Explore A/B Testing", art: <AbTestArt />,
+    href: "/#compare", link: "Try A/B Testing", art: <AbTestArt />,
   },
   {
     title: <>See it where it <em>competes.</em></>,
     copy: "Your product never appears alone. Place it in a marketplace, store-shelf, out-of-home or mall layout next to the products it has to beat, and see whether it still gets picked out.",
-    href: "/how-it-works#shelf", link: "Explore Digital Shelf", art: <ShelfArt />,
+    href: "/#shelf", link: "Try Digital Shelf", art: <ShelfArt />,
   },
 ];
 
@@ -66,6 +66,20 @@ export function ToolShowcase() {
     }, { threshold: 0.25 });
     observer.observe(node);
     return () => observer.disconnect();
+  }, []);
+
+  // Links such as /how-it-works#audience open the matching tool.
+  useEffect(() => {
+    const follow = () => {
+      const index = ["#attention", "#audience", "#improve", "#compare", "#shelf"].indexOf(window.location.hash);
+      if (index < 0) return;
+      setAuto(false);
+      setActive(index);
+      root.current?.scrollIntoView({ block: "center" });
+    };
+    follow();
+    window.addEventListener("hashchange", follow);
+    return () => window.removeEventListener("hashchange", follow);
   }, []);
 
   const choose = (index: number) => {

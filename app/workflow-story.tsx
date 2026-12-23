@@ -1,17 +1,18 @@
 "use client";
-// "How it works", told in four steps with one ad carried all the way through.
+// The product, told in four steps with one ad carried all the way through.
 // Each step has something to try. The steps are joined by a scanpath: the
 // circles and lines eye-tracking researchers use to draw where a gaze went.
 // The heatmap is a NeuroVision prediction; audience answers, scores and the
 // shelf are illustrative, and each demo says so.
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
 import Link from "next/link";
-import { AdNotice } from "../ad-notice";
-import { adidasAttention, creativeExamples } from "../creative-examples";
-import { AbTestArt, ShelfArt } from "../feature-art";
-import { sitePath } from "../site-path";
-import { ToolTag, type ToolKey } from "../tools";
-import { euros, STUDIO_OPTIMISE_TOKENS, surveyTokens, TOKEN_PRICE_CENTS } from "../token-pricing-data";
+import { AdNotice } from "./ad-notice";
+import { adidasAttention, creativeExamples } from "./creative-examples";
+import { AbTestArt, ShelfArt } from "./feature-art";
+import { ageGroups, demoCountries, educationLevels, incomeLevels, questionTypes, surveys } from "./survey-data";
+import { sitePath } from "./site-path";
+import { ToolTag, type ToolKey } from "./tools";
+import { euros, STUDIO_OPTIMISE_TOKENS, surveyTokens, TOKEN_PRICE_CENTS } from "./token-pricing-data";
 
 const adidas = creativeExamples[0];
 const LOOK_MS = 2000;
@@ -71,64 +72,82 @@ function TwoSecondTest() {
   </div>;
 }
 
-/* ---- Step 2: choose an audience and a survey ---- */
-const surveys = [
-  { key: "clarity", name: "Message clarity", question: "What is this ad telling you?", answers: ["Be your better self", "Buy running gear", "Not sure"] },
-  { key: "emotion", name: "Emotional response", question: "How does it make you feel?", answers: ["Motivated", "Neutral", "Put off"] },
-  { key: "brand", name: "Brand perception", question: "Does this feel like a brand for you?", answers: ["Yes", "Maybe", "No"] },
-] as const;
-type SurveyKey = (typeof surveys)[number]["key"];
-
-const audiences: { name: string; results: Record<SurveyKey, { split: [number, number, number]; quote: string }> }[] = [
-  { name: "High earners", results: {
-    clarity: { split: [52, 27, 21], quote: "I get the ambition. I had to work to read it." },
-    emotion: { split: [41, 46, 13], quote: "It looks confident, though I’ve seen this mood before." },
-    brand: { split: [48, 34, 18], quote: "I’d wear it. I’d like to know what makes the shoe better." },
-  } },
-  { name: "Gen Z shoppers", results: {
-    clarity: { split: [38, 30, 32], quote: "I’d scroll past before I finished the sentence." },
-    emotion: { split: [49, 33, 18], quote: "The photo is great. The text gets in her way." },
-    brand: { split: [57, 29, 14], quote: "Yes, but show me people who run like I do." },
-  } },
-  { name: "New parents", results: {
-    clarity: { split: [44, 35, 21], quote: "Better self? Right now that means ten minutes outside." },
-    emotion: { split: [35, 42, 23], quote: "A little guilty, if I’m honest." },
-    brand: { split: [36, 41, 23], quote: "Maybe later, when I have an hour to myself." },
-  } },
-  { name: "Marathon runners", results: {
-    clarity: { split: [63, 26, 11], quote: "It’s about why you run, more than the run itself." },
-    emotion: { split: [66, 25, 9], quote: "That stride makes me want to go now." },
-    brand: { split: [61, 28, 11], quote: "Yes. I’d still check the shoe before the slogan." },
-  } },
-];
-
+/* ---- Step 2: choose an audience, run a survey, read the answers ---- */
 const PANEL = 100;
+const scaleLabels = ["1 Strongly disagree", "2", "3", "4", "5 Strongly agree"];
+
+// Moves a few made-up answers around so each audience gives its own picture.
+// It carries no assumption about any group; the demo is labelled as illustrative.
+function vary(shares: readonly number[], seed: string) {
+  let hash = 7;
+  for (const letter of seed) hash = (hash * 31 + letter.charCodeAt(0)) >>> 0;
+  const result = [...shares];
+  const from = hash % result.length;
+  const to = (from + 1 + (hash >>> 8) % (result.length - 1)) % result.length;
+  const moved = Math.min((hash >>> 16) % 7, Math.max(result[from] - 2, 0));
+  result[from] -= moved;
+  result[to] += moved;
+  return result;
+}
+
+function Chips({ legend, options, chosen, onToggle }: { legend: string; options: readonly string[]; chosen: string[]; onToggle: (option: string) => void }) {
+  return <fieldset><legend>{legend}</legend><div>{options.map(option => <button type="button" key={option} aria-pressed={chosen.includes(option)} onClick={() => onToggle(option)}>{option}</button>)}</div></fieldset>;
+}
 
 function AudiencePanel() {
-  const [audience, setAudience] = useState(0);
+  const [country, setCountry] = useState("");
+  const [ages, setAges] = useState<string[]>(["25–34"]);
+  const [incomes, setIncomes] = useState<string[]>(["High"]);
+  const [education, setEducation] = useState<string[]>([]);
+  const [ran, setRan] = useState(false);
   const [survey, setSurvey] = useState(0);
-  const { key, question, answers } = surveys[survey];
-  const { split, quote } = audiences[audience].results[key];
+  const [index, setIndex] = useState(0);
+  const toggle = (set: (update: (now: string[]) => string[]) => void) => (option: string) => set(now => now.includes(option) ? now.filter(item => item !== option) : [...now, option]);
+  const heading = useRef<HTMLHeadingElement>(null);
+  const setup = useRef<HTMLSelectElement>(null);
   const tokens = surveyTokens(PANEL);
-  const answerOf = (person: number) => person < split[0] ? 0 : person < split[0] + split[1] ? 1 : 2;
+  const cost = <b>{PANEL} AI profiles, {tokens} tokens, {euros(tokens * TOKEN_PRICE_CENTS)}.</b>;
 
-  return <div className="panel-demo">
-    <fieldset className="panel-audiences"><legend>Who do you want to ask?</legend>
-      <div>{audiences.map((item, index) => <button type="button" key={item.name} aria-pressed={audience === index} onClick={() => setAudience(index)}>{item.name}</button>)}</div>
-    </fieldset>
-    <fieldset className="panel-surveys"><legend>Which survey?</legend>
-      <div>{surveys.map((item, index) => <button type="button" key={item.key} aria-pressed={survey === index} onClick={() => setSurvey(index)}>{item.name}</button>)}</div>
-    </fieldset>
+  const tabs = <div className="panel-surveys" role="group" aria-label="Survey">{surveys.map((item, position) => <button type="button" key={item.key} aria-pressed={survey === position} onClick={() => { setSurvey(position); setIndex(0); }}>{item.name}</button>)}</div>;
+
+  if (!ran) return <div className="panel-demo">
+    {tabs}
+    <label className="panel-country">Country<select ref={setup} value={country} onChange={event => setCountry(event.target.value)}><option value="">Any country</option>{demoCountries.map(name => <option key={name}>{name}</option>)}</select></label>
+    <Chips legend="Age Groups" options={ageGroups} chosen={ages} onToggle={toggle(setAges)} />
+    <Chips legend="Income Levels" options={incomeLevels} chosen={incomes} onToggle={toggle(setIncomes)} />
+    <Chips legend="Education Levels" options={educationLevels} chosen={education} onToggle={toggle(setEducation)} />
+    <div className="panel-run"><p>{cost}</p><button type="button" className="btn primary" onClick={() => { setIndex(0); setRan(true); window.requestAnimationFrame(() => heading.current?.focus({ preventScroll: true })); }}>Run Survey</button></div>
+  </div>;
+
+  const question = surveys[survey].questions[index];
+  const seed = [country, ...ages, "/", ...incomes, "/", ...education, question.text].join();
+  const labels = question.type === "scale" ? scaleLabels : question.type === "choice" ? question.demo.map(([label]) => label) : [];
+  const shares = question.type === "open" ? [] : vary(question.type === "scale" ? question.demo : question.demo.map(([, share]) => share), seed);
+  const people = shares.flatMap((share, answer) => Array.from({ length: share }, () => answer));
+  const audience = [country || "Any country", ages.join(", ") || "All ages", incomes.length ? `${incomes.join(", ")} income` : "All incomes", education.join(", ") || "All education levels"];
+
+  return <div className="panel-demo is-results">
+    {tabs}
+    <div className="panel-who"><p>{audience.map(item => <span key={item}>{item}</span>)}</p><button type="button" onClick={() => { setRan(false); window.requestAnimationFrame(() => setup.current?.focus({ preventScroll: true })); }}>Change audience</button></div>
     <div className="panel-result">
       <span className="panel-ad"><img src={sitePath(adidas.original.src)} alt={adidas.original.alt} width={adidas.original.width} height={adidas.original.height} loading="lazy" /><AdNotice /></span>
       <div className="panel-answers" aria-live="polite">
-        <h3>{question}</h3>
-        <span className="panel-crowd" aria-hidden="true">{Array.from({ length: PANEL }, (_, person) => <i className={`answer-${answerOf(person)}`} style={{ "--d": `${(person % 20) * 14}ms` } as CSSProperties} key={person} />)}</span>
-        <ul>{answers.map((answer, index) => <li className={`answer-${index}`} key={answer}><b>{split[index]}%</b>{answer}</li>)}</ul>
-        <blockquote key={`${audience}-${survey}`}>“{quote}”</blockquote>
+        <p className="panel-type">Question {index + 1} of {surveys[survey].questions.length}, {questionTypes[question.type]}</p>
+        <h3 ref={heading} tabIndex={-1}>{question.text}</h3>
+        {question.type === "open"
+          ? <div className="panel-open">{question.demo.map(reply => <blockquote key={reply}>{reply}</blockquote>)}</div>
+          : <>
+            <span className={`panel-crowd is-${question.type}`} aria-hidden="true" key={seed}>{people.map((answer, person) => <i className={`answer-${answer}`} style={{ "--d": `${(person % 20) * 18 + Math.floor(person / 20) * 40}ms` } as CSSProperties} key={person} />)}</span>
+            <ul className={`is-${question.type}`}>{labels.map((label, answer) => <li className={`answer-${answer}`} key={label}><b>{shares[answer]}%</b>{label}</li>)}</ul>
+          </>}
       </div>
     </div>
-    <p className="panel-foot"><b>{PANEL} AI profiles, {tokens} tokens, {euros(tokens * TOKEN_PRICE_CENTS)}.</b> Illustrative answers.</p>
+    <div className="panel-steps">
+      <button type="button" aria-label="Previous question" disabled={index === 0} onClick={() => setIndex(index - 1)}>←</button>
+      <div role="group" aria-label="Questions">{surveys[survey].questions.map((item, position) => <button type="button" key={item.text} aria-label={`Question ${position + 1}`} aria-current={position === index ? "true" : undefined} onClick={() => setIndex(position)}>{position + 1}</button>)}</div>
+      <button type="button" aria-label="Next question" disabled={index === surveys[survey].questions.length - 1} onClick={() => setIndex(index + 1)}>→</button>
+    </div>
+    <p className="panel-foot">{cost} Answers are made up for this demo.</p>
   </div>;
 }
 
@@ -202,11 +221,11 @@ const steps: { id: string; tools: ToolKey[]; title: string; body: ReactNode; lin
     id: "audience", tools: ["audience"], title: "For everything after that, ask.",
     body: <>
       <p className="step-lead">Want to know what high earners think of your product? Good luck getting them into a research lab for a couple of euros.</p>
-      <p>NeuroVision’s agentic surveys do it in minutes. We built three surveys on decades of research in psychology and consumer behaviour, and put them to panels of up to hundreds of AI-simulated people. Each profile draws on the cultural, behavioural and contextual knowledge held in today’s leading AI models.</p>
-      <p>You learn what your message says to them, how it feels and where it loses them. For a big launch, take those answers to real customers as well.</p>
+      <p>NeuroVision’s agentic surveys do it in minutes. Choose a country, age, income and education level, then pick one of three surveys built on decades of research in psychology and consumer behaviour. We put it to panels of up to hundreds of AI-simulated people. Each profile draws on the cultural, behavioural and contextual knowledge held in today’s leading AI models.</p>
+      <p>You learn how the design makes them feel, what they think of the brand and whether the message lands. For a big launch, take those answers to real customers as well.</p>
       <p className="step-lab"><b>From the lab</b>Research is part of our work, too. We are currently running a consumer behaviour study at COBE Lab, Aarhus University’s Cognition and Behavior Lab.</p>
     </>,
-    link: { href: "/pricing#calculator", label: "See what a survey costs" }, demo: <AudiencePanel />,
+    link: { href: "/how-it-works#surveys", label: "See all 24 questions" }, demo: <AudiencePanel />,
   },
   {
     id: "improve", tools: ["studio"], title: "Turn what you learned into a better design.",

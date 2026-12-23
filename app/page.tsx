@@ -1,37 +1,12 @@
-"use client";
-
 import Link from "next/link";
-import { useState } from "react";
 import { Footer, Header } from "./site-shell";
-import { adidasAttention, creativeExamples } from "./creative-examples";
-import { AudienceDemo } from "./audience-demo";
-import { AdNotice } from "./ad-notice";
 import { RotatingHeadline } from "./rotating-headline";
-import { CreativeVisual } from "./creative-visual";
-import { CoinsIcon, EyesIcon, GlassesIcon, ShieldIcon, ChecklistIcon, KeyIcon, SurveyIcon } from "./brand-icons";
-import { ToolShowcase } from "./tool-showcase";
-import { SurveyIllustration } from "./survey-illustration";
-import { tools } from "./tools";
+import { KeyIcon, ShieldIcon } from "./brand-icons";
+import { WorkflowStory } from "./workflow-story";
 import { PricingComparison } from "./pricing-comparison";
 import { ANALYSIS_TOKENS, FREE_TOKENS, MIN_TOPUP_TOKENS, OWN_KEYS_DISCOUNT, OWN_KEYS_TOKEN_PRICE_CENTS, REVISION_TOKENS, STUDIO_GENERATE_TOKENS, STUDIO_OPTIMISE_TOKENS, SURVEY_QUESTIONS, TOKEN_PRICE_CENTS, euros, surveyTokens, tokenRate } from "./token-pricing-data";
-import { sitePath } from "./site-path";
 
 const price = (tokens: number) => euros(tokens * TOKEN_PRICE_CENTS);
-
-const example = creativeExamples[0];
-const audienceSurvey = {
-  question: "What is this ad about?",
-  answers: [["Becoming a better self", 46], ["A running brand", 34], ["Hard to read the headline", 20]],
-  quote: "“I can see the runner, but I have to work to read the headline.”",
-} as const;
-const demo = {
-  original: { label: "Original", title: "Start with an idea.", asset: example.original, note: "Start with the original ad and the message you want people to remember." },
-  attention: { label: "Attention", title: "What catches the eye?", asset: adidasAttention, note: "NeuroVision’s attention heatmap shows what stands out. Here, attention gathers on the runner, while most of the spaced-out headline draws little of it." },
-  audience: { label: "Audience", title: "How do people read it?", asset: example.original, note: "Ask AI-simulated audience profiles what the ad says and whether anything feels off, then see how their answers split." },
-  optimise: { label: "Recreated", title: "Give it a new direction.", asset: example.recreated, note: "Compare the grouped headline beside the runner. Re-test to find out whether the change helps." },
-} as const;
-
-type DemoKey = keyof typeof demo;
 
 const faqs = [
   ["What can I analyse?", "Upload an ad, social creative, landing page, website screenshot, packaging concept, product image or marketplace listing."],
@@ -44,14 +19,11 @@ const faqs = [
 ];
 
 export default function Home() {
-  const [active, setActive] = useState<DemoKey>("original");
-  const view = demo[active];
-
   return (
     <>
       <Header />
       <main id="main-content">
-        <section className="hero" id="top">
+        <section className="hero hero-solo" id="top">
           <div className="container hero-grid">
             <div className="hero-copy">
               <RotatingHeadline />
@@ -62,94 +34,16 @@ export default function Home() {
               </div>
               <p className="hero-proof">{FREE_TOKENS} free tokens to get started (no credit card required) · Powered by proprietary neuroscience research · Hosted in Europe · Pay as you go</p>
             </div>
-
-            <div className="product-wrap stimulus-product">
-              <div className="product">
-                <div className="product-bar"><strong>A small change. A different reading.</strong><span>Adidas · creative example</span></div>
-                <div className="analysis">
-                  <div className="demo-visual" key={active}>{active === "audience" ? <AudienceDemo asset={view.asset} survey={audienceSurvey} /> : <CreativeVisual asset={view.asset} priority />}</div>
-                  <div className="demo-copy">
-                    <div className="tabs" role="group" aria-label="Explore the creative example">
-                      {(Object.keys(demo) as DemoKey[]).map(key=><button type="button" aria-pressed={active===key} className={active===key?"on":""} onClick={()=>setActive(key)} key={key}>{demo[key].label}</button>)}
-                    </div>
-                    <h2>{view.title}</h2>
-                    <p className="demo-note" aria-live="polite">{view.note}</p>
-                    <Link className="text-link" href="/case-studies">Explore all four examples <span aria-hidden="true">→</span></Link>
-                    <p className="demo-disclosure">Supplied creative example. The heatmap is a NeuroVision prediction; the audience answers are illustrative. No brand affiliation.</p>
-                  </div>
-                </div>
-              </div>
-            </div>
           </div>
 
         </section>
 
-        <section className="section value" id="why">
-          <div className="container">
-            <div className="section-head"><div><h2>Evidence you can check.<br />Paid for only when you use it.</h2></div><p>We help marketers and designers make confident creative decisions on every piece of work, not only the big launches.</p></div>
-            <div className="bento">
-              
-              <article className="bento-card bento-heat">
-                <span className="bento-icon"><EyesIcon size={22} /></span>
-                <h3>See where people look first.</h3>
-                <p>Our attention model builds on state-of-the-art published research, combining established attention models with our specific research data. It predicts which parts of a design catch the eye in the first seconds: the product, the headline, the logo or the call to action.</p>
-                <div className="bento-visual heat-visual">
-                  <span className="heat-shot"><img src={sitePath(adidasAttention.src)} alt="" width={adidasAttention.width} height={adidasAttention.height} loading="lazy" /><AdNotice /></span>
-                  <span className="heat-aois" aria-hidden="true">
-                    <span><b>Runner</b><i style={{ width: "86%" }} /><small>25.4%</small></span>
-                    <span><b>Headline</b><i style={{ width: "48%" }} /><small>11.2%</small></span>
-                    <span><b>Shoes</b><i style={{ width: "16%" }} /><small>3.3%</small></span>
-                    <span><b>Logo</b><i style={{ width: "13%" }} /><small>2.7%</small></span>
-                    <small className="bento-note">Share of predicted attention · illustrative</small>
-                  </span>
-                </div>
-              </article>
-              <article className="bento-card bento-survey">
-                <span className="bento-icon"><SurveyIcon size={22} /></span>
-                <h3>Hear what people understood.</h3>
-                <p>Ask AI audience profiles, grounded in behavioural and cognitive research, up to {SURVEY_QUESTIONS} questions each. They flag what a heatmap can’t: text that grabs the eye but can’t be read, a joke that falls flat, a claim nobody believes.</p>
-                <div className="bento-visual survey-visual"><SurveyIllustration /></div>
-              </article>
-              <article className="bento-card bento-pay">
-                <span className="bento-icon"><CoinsIcon size={22} /></span>
-                <h3>Pay only when you test.</h3>
-                <p>No plans, no monthly fee and no annual licence. A token costs {euros(TOKEN_PRICE_CENTS)}, and a month without testing costs nothing.</p>
-                <div className="bento-visual pay-feed" aria-hidden="true">
-                  <span className="pay-balance"><CoinsIcon size={16} />470 tokens</span>
-                  <span><b>Image analysed</b><i>−{ANALYSIS_TOKENS}</i></span>
-                  <span><b>Survey, 25 profiles</b><i>−{surveyTokens(25)}</i></span>
-                  <span><b>Design optimised</b><i>−{STUDIO_OPTIMISE_TOKENS}</i></span>
-                </div>
-              </article>
-              <article className="bento-card bento-all">
-                <span className="bento-icon"><ChecklistIcon size={22} /></span>
-                <h3>All the analysis you need, in one place.</h3>
-                <p>Attention, audience feedback, version comparison, shelf placement and design suggestions, in one workspace with one token balance.</p>
-                <div className="bento-visual all-tools" aria-hidden="true">{tools.map(tool => <span className={`tool-${tool.key}`} key={tool.key}><tool.Icon size={18} /></span>)}</div>
-              </article>
-              <article className="bento-card bento-science">
-                <span className="bento-icon"><GlassesIcon size={22} /></span>
-                <h3>Built on neuroscience. Validated in the open.</h3>
-                <p>The attention model is based on state-of-the-art neuroscience and eye-tracking research, and it returns insight in seconds instead of weeks. Our university validation studies have been positive so far, and the full results will be published in early 2027.</p>
-                <div className="bento-visual science-stat" aria-hidden="true"><strong>Seconds,<br />not weeks</strong><span>Full results published<br />early 2027</span></div>
-              </article>
-              <article className="bento-card bento-eu">
-                <span className="bento-icon"><ShieldIcon size={22} /></span>
-                <h3>Deployed in the EU. Your data, your choice.</h3>
-                <p>NeuroVision runs on European servers. Bring your own API keys for reports to keep everything in-house instead of sending data elsewhere.</p>
-                <div className="bento-visual eu-visual">
-                  <span className="eu-chips" aria-hidden="true"><span><ShieldIcon size={16} />European servers</span><span><KeyIcon size={16} />Your own API keys</span></span>
-                  
-                </div>
-              </article>
-            </div>
-          </div>
-        </section>
+        <WorkflowStory />
 
-        <section className="section platform" id="platform">
-          <div className="container">
-            <div className="section-head"><div><h2>One workflow. One token balance.</h2></div><p>Predict what people notice, understand how they read it, and decide what to change, all from the same balance.</p></div>
-            <ToolShowcase />
+        <section className="section home-proof" id="why">
+          <div className="container home-proof-panel">
+            <div className="home-proof-lead"><h2>Evidence you can check.<br />Paid for only when you use it.</h2><p>We help marketers and designers make confident creative decisions on every piece of work, not only the big launches.</p></div>
+            <div className="home-proof-eu"><h3>Deployed in the EU. Your data, your choice.</h3><p>NeuroVision runs on European servers. Bring your own API keys for reports to keep everything in-house instead of sending data elsewhere.</p><ul><li><ShieldIcon size={18} />European servers</li><li><KeyIcon size={18} />Your own API keys</li></ul></div>
           </div>
         </section>
 
